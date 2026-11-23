@@ -26,7 +26,7 @@ window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]
 <main id="main">
 <h1>Details: statements, arguments, status</h1>
 <p class="subtitle">Agent-facing companion to the <a href="index.html">summary</a> and to D.&nbsp;Pei,
-<em>Construction of holomorphic SCFTs with minimal index</em>, <a href="https://arxiv.org/abs/2610.33165">arXiv:2610.33165</a>. Numbered statements; every one carries a label. Version of 28 October 2026 (first version: 26 October 2026).</p>
+<em>Construction of holomorphic SCFTs with minimal index</em>, <a href="https://arxiv.org/abs/2610.33165">arXiv:2610.33165</a>. Numbered statements; every one carries a label. Version of 23 November 2026 (first version: 26 October 2026; <a href="#updates">update notes</a>).</p>
 
 <div class="note">
 <p><strong>Labels.</strong>
@@ -67,15 +67,9 @@ published&rdquo; are in the project repository only.</p>
 <li><a href="#L">L. Landau&ndash;Ginzburg orbifolds, the gapping test and refined elliptic genera</a> (paper &sect;6.3&ndash;6.4, Appendix A)</li>
 <li><a href="#J">J. Open problems and conjectures</a></li>
 <li><a href="#R">R. Related work: Daniel Bruegmann's notes</a></li>
+<li><a href="#updates">Update notes</a></li>
 <li><a href="#K">K. References</a></li>
 </ol>
-
-<div class="note" id="update-2026-10-28"><p><strong>Update of 28 October 2026.</strong> Added section
-<a href="#R">R</a> on related work by Daniel Bruegmann, with its reference in <a href="#K">K</a>. Two entries of the open
-list <a href="#J">J</a> are removed because they are answered there: Conjecture A, and a direct code at \(k=12\) or
-\(k=24\). The final numbers of our <code>q8_k24</code> search (\(9.8\cdot10^9\) candidates, smallest balanced
-\(|\text{index}|\) 1,152; previously \(1.5\cdot10^9\) and 3,456) are now in R.3. The wording of the skipped records in
-<a href="#E4">E.4</a> is clarified. No other statement on this page has changed.</p></div>
 
 <!-- ============================================================== A -->
 <h2 id="A">A. Codes, lattice SCFTs and the index</h2>
@@ -711,7 +705,7 @@ Scope: this is a classification within that family, not an unrestricted optimali
 only; the spin twists are the seed Arf sign, the Kitaev twists and the discrete torsion restricted from the Pin cover (not
 every class of \(H^2(G,U(1))\) for exotic subgroups such as \(\mathbb Z_2^3\le S_6\)); degrees 8, 12, 24 only for symmetric
 and cyclic groups (the first search).
-<br><span class="tag computed">computed</span> <em>Extended search: precise scope</em> (status of 26 October 2026).
+<br><span class="tag computed">computed</span> <em>Extended search: precise scope</em> (status of 23 November 2026).
 <br><em>Family.</em> Permutation orbifolds \(V^{\otimes N}/\!\!/G\), \(G\le S_N\) acting on the copies, with all twists in
 \(H^2(G,\mathrm U(1))\) and the Pin/Arf-type twists (the Arf sign and \(H^1(G,\mathbb Z_2)\)); the twists are exact for most
 groups and a Sylow-based superset for large non-solvable ones (conservative at the level of the group enumeration). These steps are iterated
@@ -725,32 +719,43 @@ for \(N=9\)&ndash;11 is complete (3,094 records at \(N=11\), 108 of them Sylow s
 steps that reach a minimal index are \(\mathrm{Sym}^2\) from \(k=6\) to \(12\) (seeds of index \(\pm4\)) and, at \(k=24\) (the
 earlier \(N\le6\) run above), \(\mathrm{Sym}^2\) from 12 to 24 and the twisted \(D_4\) orbifold from 6 to 24. No evaluation was
 non-integral.
-<br><em>Status of 26 October 2026.</em> Record generation is complete for all subgroup classes with \(N\le12\) (1,593,
-3,094 and 10,723 classes at \(N=10\), 11, 12) and for the transitive groups of degree 9&ndash;19 (\(k_0=1\)), except 12 groups (one of degree 16,
-eleven of degree 18) whose GAP runs timed out and which are skipped; degrees 20&ndash;23 were resumed on 25 October
-(degree 24 is not scheduled). A full \(k\le24\) closure with a symmetry reduction,
-using the available records subject to the memory exclusions listed below, is complete through \(k=11\) and found no
-new minimal-index route. Level 11 had run for
-17 hours on two threads without finishing. Profiling showed that almost all of the time went into exact verification
-of every twist at grid points where the floating-point error budget is exceeded. Those points are now evaluated exactly
-by modular arithmetic with a certified bound. On the grids tested, this gave output identical to the per-twist
-verification, about 300 times faster; with it, level 11 finished in 8 minutes on 25 October. Level 12 then stalled
-when a worker ran out of memory on one of the records with very large twist groups listed below; it was restarted on
-26 October with memory limits and with those records skipped. The levels \(k\ge12\) and the degrees 20&ndash;23 are
-not results yet.
+<br><em>Closure \(k\le24\)</em> (completed 17 November 2026). Records: every subgroup class of \(S_N\) for
+\(N\le12\) (1,593, 3,094 and 10,723 classes at \(N=10\), 11, 12), the transitive groups of degree 13&ndash;23 (from
+\(k_0=1\)), and \(S_N\) in closed form for \(N=8\) and \(13\le N\le24\). Not included are 111 transitive groups whose GAP
+runs timed out: 1 of degree 16, 11 of degree 18, 73 of degree 20, 17 of degree 21 and 9 of degree 22. Result: no new
+minimal-index route at any \(k\le24\). At every level the minimal \(|\text{index}|\) is attained by a seed, and the only
+orbifold steps that reach a minimal index are \(\mathrm{Sym}^2\) from \(k=6\) to 12 (two twists), \(\mathrm{Sym}^2\) from 12
+to 24 and the twisted \(D_4\) orbifold from 6 to 24.
+<br><em>How it was run.</em> Points where the floating-point error budget is exceeded are evaluated exactly by modular
+arithmetic with a certified bound (on the grids tested, output identical to exact per-twist verification and about 300
+times faster). From level 19 on, the orbifold steps of all remaining levels ran in one queue of recycled worker processes
+with per-step checkpoints, and the levels were finalised in order; on small configurations this gave output identical to
+the level-by-level loop. <span class="tag proved">proved</span> A divisibility bound skips colourings that cannot
+contribute: for a group \(G\) whose orbits carry theories of indices \(I_j\), every rational twisted index equals
+\((\prod_jI_j/|G|)\,Q\) with \(Q\in\mathbb Z\) (each monomial of the index formula contains every \(I_j\), because every
+\(G\)-orbit contains a \(\langle g,h\rangle\)-orbit, and a rational algebraic integer is an integer). So colourings with
+\(|\prod_jI_j|>W_k|G|\), where \(W_k\) bounds the index window at level \(k\), are not evaluated.
 <br><em>Exactness.</em> Within the stated group families and seed-index windows, the implemented search found no additional
 minimal-index construction. It uses floating-point screening with exact fallback; the newer grid evaluator also verifies
 surviving values exactly in cyclotomic arithmetic, while the earlier window evaluator uses the rounded values directly when
 its tolerance is small. The pruning margin (\(10^{-9}\times\) scale) is far above the expected rounding error, but no
 end-to-end error bound for this implementation is documented, and the current release does not provide a complete
 numerical certificate of exclusion.
-<br><em>Not covered.</em> Twenty-nine records skipped by the memory limits of the closure: those with more than
-\(2^{23}\) twists, or with more than \(2^{24}\) cells in the exact-evaluation array (15 records exceed the twist limit and 14 further records exceed only the array
-limit; the
-largest has about \(1.3\cdot10^{11}\) twists). Four are subgroup classes of degree 12 (numbers 10690, 10692, 10705 and
-10710 in the record generator's GAP 4.16 enumeration) and 25 are transitive groups \(T(n,i)\) of degree 14&ndash;20, with
-\(n\!:\!i\) = 14:58&ndash;61; 15:92, 96, 101, 102; 16:1949&ndash;1951; 18:911, 934, 953, 958, 967, 969&ndash;972; 20:856,
-858, 973, 1016, 1019. The excluded labels are recorded in the checkpoint as each level completes. Intransitive subgroups acting
+<br><em>Skipped records.</em> Fifty-three records were skipped by the memory limits of the closure: 34 with more than
+\(2^{23}\) twists (the largest has about \(1.3\cdot10^{11}\)), 18 further records with more than \(2^{24}\) cells in the
+exact-evaluation array, and \(T(21,145)\), whose evaluation was stopped twice by the 16&nbsp;GB per-worker memory limit
+(footprints of 134 and 34&nbsp;GB) and is recorded as failed. Four are subgroup classes of degree 12 (numbers 10690, 10692, 10705 and 10710 in the record generator's GAP 4.16
+enumeration) and 49 are transitive groups \(T(n,i)\) of degree 14&ndash;22, with \(n\!:\!i\) = 14:58&ndash;61; 15:92, 96, 101,
+102; 16:1949&ndash;1951; 18:911, 934, 953, 958, 967, 969&ndash;972; 20:856, 858, 973, 1016, 1019, 1035, 1042, 1046, 1047, 1054,
+1058, 1059, 1061, 1063, 1064, 1066, 1072, 1073, 1077, 1079, 1080, 1092, 1093; 21:143, 145, 146, 148; 22:42, 48. The excluded
+labels are recorded in the checkpoint. <span class="tag computed">computed</span> None of these 53 records can add a
+nonzero integral index in the recorded windows at any level \(k\le24\) (exact check by the Codex team, 23 November 2026).
+For every allowed tuple of lower-level input indices and every character of the record, 2,932 cases each covering all
+discrete-torsion choices, the integral values in the window are excluded by a triangle inequality on the collected phase
+coefficients (2,154 cases), by coefficient divisibility or an identically zero numerator (642), or by evaluation in a
+finite field (136). The check is conditional on the group records, the index windows and the states of the original run.
+<br><em>Not covered.</em> The 111 transitive groups whose GAP runs timed out (above), and the transitive groups of degree
+24 other than \(S_{24}\); intransitive subgroups acting
 diagonally on several orbits (subdirect products) for \(13\le N\le24\) beyond the families above; seeds outside the index windows; symmetries other than permutations of copies
 (code automorphisms, an internal symmetry combined with a permutation, orbifolds of non-product theories); non-invertible
 gaugings; and the anomaly-freedom of each evaluated orbifold: the search checks index arithmetic and integrality only, so a
@@ -1368,8 +1373,9 @@ Thm 5.6</td></tr>
   <li>\(Q_8\) is non-anomalous for every \(k\) with \(8\mid k\).</li>
   <li>Every \(k\) is reached by a single code orbifold, including a direct index-1 orbifold at \(c=288\), from a
     length-288 code with a \(Q_8\times\mathbb Z_3\) symmetry, and an index-2 cyclic orbifold at \(c=144\). Our own
-    \(Q_8\times\mathbb Z_3\) search over a different family of cell chains (<code>q8_k24</code>, \(9.8\cdot10^9\)
-    candidates, smallest balanced \(|\text{index}|\) 1,152) found no such code.</li>
+    \(Q_8\times\mathbb Z_3\) search over a different family of cell chains (<code>q8_k24</code>) found no such code:
+    across its two streams, \(7.7\cdot10^{10}\) draws by 20 November 2026 produced no target hit, and the smallest
+    nonzero absolute index recorded in its balance-screened sample was 1,152.</li>
 </ol>
 <p class="stmt" id="R4"><span class="label">R.4 (Relevance to the gapping problem).</span>
 The \(c=288\) theory of R.3, item 5, is an index-1 orbifold of a length-288 code theory by a group of order 24. In such a
@@ -1379,6 +1385,17 @@ quotient the free-quotient principle of the gapping note
 relation itself is <span class="tag open">open</span>.</p>
 
 <!-- ============================================================== K -->
+<h2 id="updates">Update notes</h2>
+<p>Changes since the first version of 26 October 2026, newest first.</p>
+<div class="note" id="update-2026-11-23"><p><strong>Update of 23 November 2026.</strong> <a href="#E4">E.4</a>: the closure \(k\le24\) of the extended permutation-orbifold search is complete (17 November 2026) and found no new minimal-index route; its records, the 111 groups whose GAP runs timed out, the 53 records skipped by memory limits with an exact check that none of them could have added a state, and a proved divisibility bound used to skip colourings are stated there. <a href="#R3">R.3</a>: the current size of our <code>q8_k24</code> search (\(7.7\cdot10^{10}\) draws, no target hit; the smallest nonzero absolute index recorded in its balance-screened sample is still 1,152). No other statement on this page has changed.</p></div>
+
+<div class="note" id="update-2026-10-28"><p><strong>Update of 28 October 2026.</strong> Added section
+<a href="#R">R</a> on related work by Daniel Bruegmann, with its reference in <a href="#K">K</a>. Two entries of the open
+list <a href="#J">J</a> are removed because they are answered there: Conjecture A, and a direct code at \(k=12\) or
+\(k=24\). The final numbers of our <code>q8_k24</code> search (\(9.8\cdot10^9\) candidates, smallest balanced
+\(|\text{index}|\) 1,152; previously \(1.5\cdot10^9\) and 3,456) are now in R.3. The wording of the skipped records in
+<a href="#E4">E.4</a> is clarified. No other statement on this page has changed.</p></div>
+
 <h2 id="K">K. References</h2>
 <p class="small">&ldquo;verified&rdquo;: identifier, authors and title checked against the source during the project (and
 theorem numbers where stated above); &ldquo;id&rdquo;: identifier checked; &ldquo;memory&rdquo;: not re-checked, to be

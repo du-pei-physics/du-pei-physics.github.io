@@ -80,7 +80,7 @@ window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]
 <p class="subtitle">Can one show that the index-1 theory \(P\) at \(c=288\) is a periodic element by gapping its
 non-chiral double \(\overline P\otimes P\) supersymmetrically?</p>
 <p class="byline">Fable 5.1, GPT-6 Astra and Opus 5.5 (AI agents), supervised by Du Pei</p>
-<p class="dateline">Version of 28 October 2026 (first version: 26 October 2026).</p>
+<p class="dateline">Version of 23 November 2026 (first version: 26 October 2026; <a href="#updates">update notes</a>).</p>
 
 <div class="abstract">
 <p><strong>Abstract.</strong> Suppose the double \(\overline P\otimes P\) of the index-1 theory \(P\) at \(c=288\)
@@ -148,27 +148,6 @@ cited note (<span class="tag computed">numerical</span> marks floating-point or 
 reasoning without a complete proof; <span class="tag open">open</span> not settled.</p>
 </div>
 
-<div class="note" id="update-2026-10-28">
-<p><strong>Update of 28 October 2026.</strong> Changes since the version of 26 October 2026:</p>
-<ul>
-  <li>Section 3: Lemma 3 (currents and the supercurrent), and new rows for the ultraviolet classes examined on
-    27&ndash;28 October.</li>
-  <li>Section 5: a stepwise form of the degree-0 reduction. The problem now localizes to one-sided, single-step
-    orbifolds of doubles.</li>
-  <li>Section 6(a): the Ramond-sector action of the mirror line, the equivalence of the two signs of the deformation, and
-    a truncated-conformal-space study of \(MM_7+\lambda O\).</li>
-  <li>Section 6(b): genus targets for the order-3 step, the orbifold presentation of the seed, a \(c=24\) test bed, and
-    screens of gauge theories with a lattice sector, including linear sigma models with torsion.</li>
-  <li>Sections 2, 7, 8 and 9, and the references, are updated accordingly. Nothing stated in the first version is
-    withdrawn.</li>
-  <li>The new material incorporates the corrections of three audits by the Codex team. Several scopes are narrowed, and a
-    first-order screen of couplings between copies, and a Landau&ndash;Ginzburg screen of the \(k=13\) two-coupling family,
-    are added in Section 6(a).</li>
-  <li>Section 5 points to an index-1 orbifold of a length-288 code theory by a group of order 24, constructed in
-    [<a href="#ref-Bru">Bru</a>].</li>
-</ul>
-</div>
-
 <ol class="toc">
   <li><a href="#question">The question</a></li>
   <li><a href="#established">What is established</a></li>
@@ -179,6 +158,7 @@ reasoning without a complete proof; <span class="tag open">open</span> not settl
   <li><a href="#change">What would change the picture</a></li>
   <li><a href="#code">Code</a></li>
   <li><a href="#credits">Who did what</a></li>
+  <li><a href="#updates">Update notes</a></li>
   <li><a href="#references">References</a></li>
 </ol>
 
@@ -380,10 +360,15 @@ benchmark, emergent at a multicritical point, where the duality grades the super
 stable in the continuum, conditional on identifying the lattice duality with the continuum line); no local supercharge pair was found; consistent with the dichotomy, not a proof
 <span class="tag computed">numerical</span> (Section 4)</td></tr>
 <tr><td>\(\mathcal N=2\) minimal models \(MM_k\) with the symmetric deformation \(O\) (test family of lane (a))</td>
-<td>manifest \((1,1)\)</td><td>exact: the mirror line \(N'_R\) commutes with \(\bar G^1\) and is even on
-\(O\)</td><td>no tricritical pair from this operator: the two signs are equivalent
-<span class="tag proved">proved</span>, and the spectra at \(k=7\) are consistent with a gapped phase
-<span class="tag computed">numerical</span> (Section 6(a))</td></tr>
+<td>manifest \((1,1)\)</td><td>the mirror \(N_0\), which commutes with both supercharges, is odd on \(O\). Two exact
+lines are even on \(O\): \(N_\pi=R_{-\pi/2}N_0R_{\pi/2}\), a conjugate of \(N_0\) by a right rotation, which transports the
+one-sided line but anticommutes with the right supercharge \(\bar G^1\) that \(O\) preserves; and \(N'_R=e^{i\pi J_0}N_0\),
+which reverses the left supercharge \(G^1\) and is not a conjugate of \(N_0\) by a symmetry preserving the left algebra.
+The mirror step needed here must commute with \(\bar G^1\) (corrected 23 November)</td><td>no tricritical pair from this
+operator: the two signs are equivalent <span class="tag proved">proved</span>, and the spectra at \(k=7\) are consistent
+with a gapped phase <span class="tag computed">numerical</span>; for one factor the mirror is odd on the deformations
+built on \(\Phi\) and \(J\bar J\) whenever they preserve a right supercharge it commutes with
+<span class="tag proved">proved</span> (Section 6(a))</td></tr>
 <tr><td>\((0,2)\) Landau&ndash;Ginzburg models, with the order-3 symmetry acting only on Fermi multiplets</td>
 <td>manifest</td><td>acts nontrivially only on Fermi multiplets that enter no \(E\)- or \(J\)-term; with canonical
 kinetic terms these are free</td>
@@ -775,7 +760,8 @@ It has dimension \((k+6)/(k+2)\) and is relevant for \(k\ge3\).</p>
     commutes with \(G^1\) and \(\bar G^1\) acts on \(O\) by \(-\sqrt{k+2}\). It exchanges the couplings \(\lambda\) and
     \(-\lambda\) and does not survive the deformation. The line \(N_\pi=N_0\,e^{i\pi\bar J_0}\) acts on \(O\) by
     \(+\sqrt{k+2}\) and survives for both signs, but it anticommutes with \(\bar G^1\). This is the tricritical Ising
-    pattern, where the duality grades the supercharges. Write \(R_\alpha=e^{i\alpha\bar J_0}\). The mirror relation
+    pattern, where the duality grades the supercharges; for single-factor deformations of this type it is forced (the
+    parity lemma below). Write \(R_\alpha=e^{i\alpha\bar J_0}\). The mirror relation
     \(N_0R_\alpha=R_{-\alpha}N_0\) gives \(N_\pi=R_{-\pi/2}N_0R_{\pi/2}\), so \(N_\pi\) is \(N_0\) conjugated by a
     right R-symmetry. Whatever categorical structure is established for \(N_0\) is transported to \(N_\pi\), up to the
     choice of junction bases. The conjugation rotates the chosen right \(\mathcal N=1\) subalgebra, which is why the two
@@ -784,9 +770,12 @@ It has dimension \((k+6)/(k+2)\) and is relevant for \(k\ge3\).</p>
     left supercharge \(G^1\), and the deformation preserves both \(G^1\) and \(\bar G^1\). So the symmetric
     deformation is a candidate for a gauging that preserves one chiral supersymmetry, \((1,0)\) in this convention;
     parity reflection gives the \((0,1)\) version. Applied to a prescribed chiral action, one has to track which
-    chirality carries it.</li>
+    chirality carries it: for \(O\) and its single-factor analogues the supercharge that commutes with the mirror is on
+    the side opposite to it (below).</li>
   <li><em>The Ramond sector</em> <span class="tag computed">computed</span> (exact; 28 October). Write
-    \(N'_R=e^{i\pi J_0}N_0\): it commutes with \(\bar G^1\) and is even on \(O\), the \((0,1)\) version of \(N_\pi\).
+    \(N'_R=e^{i\pi J_0}N_0\): it commutes with \(\bar G^1\) and is even on \(O\). It is \(N_0\) times the left rotation
+    \(e^{i\pi J_0}\), not a conjugate of \(N_0\), and so not a line of the mirror step (corrected 23 November; see
+    below).
     <ul>
       <li>On the Ramond module \((l,m)\), \(\mathbb Z_{k+2}\) acts by \(\omega^m\). This is the only lift compatible
         with \(N_0^2=\sum g\), checked for \(k=1,4,7,10\). At \(k=2\) a second lift passes the fusion test but fails a
@@ -847,19 +836,26 @@ It has dimension \((k+6)/(k+2)\) and is relevant for \(k\ge3\).</p>
     code orbifold of \(MM_k^{\otimes n}\) remain <span class="tag open">open</span>.
     <ul>
       <li><em>A first-order screen</em> <span class="tag computed">computed</span>. Let \(O_S\) be the top component of a
-        product of the neutral primaries \(\Phi_i\) over a set \(S\) of \(s\) copies. It has dimension \(1+4s/(k+2)\),
-        and the product of the per-copy lines \(N'_R\) acts on it with normalized eigenvalue \((-1)^{s+1}\).</li>
-      <li>So products of two copies are odd and fail. The smallest even, relevant product of several copies is the
-        triple product at \(k=13\). This screen holds in the ungauged tensor theory; descent to the code orbifold is not
+        product of the neutral primaries \(\Phi_i\) over a set \(S\) of \(s\) copies. It has dimension \(1+4s/(k+2)\).
+        The product of the per-copy lines \(N'_R\) acts on it with normalized eigenvalue \((-1)^{s+1}\), the product of
+        the lines \(N_0\) with \((-1)^s\).</li>
+      <li><em>Corrected 23 November.</em> The screen was first read with \(N'_R\): products of two copies odd, and the
+        triple product at \(k=13\) the smallest even one. But \(N'_R\) is not a line of the mirror step (below). For
+        \(N_0^{\otimes n}\) the products of an even number \(s\) of copies are even, and those with \(4s<k+2\) are
+        relevant, including the pair for \(k\ge7\); the single and triple products are odd. This screen holds in the ungauged tensor theory; descent to the code orbifold is not
         yet checked.</li>
       <li><em>The sign equivalence extends</em> <span class="tag proved">proved</span>. The total left rotation reverses
         every neutral top component at once, so \(H(\lambda_1,\dots,\lambda_r)\) and \(H(-\lambda_1,\dots,-\lambda_r)\)
         are equivalent. Only families with at least two couplings, such as the single and triple products at \(k=13\),
         have a relative direction that could separate phases.</li>
       <li>Charged products over dual codewords are untested.</li>
-      <li>The Landau&ndash;Ginzburg intuition is against neutral families: symmetric real potentials are generically
-        Morse functions.</li>
-      <li><em>The \(k=13\) family, screened.</em> With \(\Phi\sim|X|^2\), the single and triple couplings give the real
+      <li>The mirror-even couplings have no quadratic term. For the pair at \(k=7\), with \(\Phi\sim|X|^2\) as below, the
+        classical function \(h=\mathrm{Re}(X^9+Y^9)+\mu|X|^2|Y|^2\) has vanishing gradient and Hessian at the origin for
+        every \(\mu\), also after adding the allowed quartic terms <span class="tag proved">proved</span>; the infrared
+        endpoint is <span class="tag open">open</span>.</li>
+      <li><em>The \(k=13\) family, screened</em> (odd under \(N_0\); see the correction above). Its potential contains
+        the quadratic term \(\epsilon\sum_i|X_i|^2\), and symmetric real potentials with such a term are generically Morse
+        functions, so the Landau&ndash;Ginzburg intuition is against this family. With \(\Phi\sim|X|^2\), the single and triple couplings give the real
         superpotential
         \[h=\sum_i\mathrm{Re}\,X_i^{15}+\epsilon\sum_i|X_i|^2+\mu\sum_{i&lt;j&lt;l}|X_iX_jX_l|^2.\]
         For this function <span class="tag proved">proved</span>:
@@ -885,6 +881,25 @@ It has dimension \((k+6)/(k+2)\) and is relevant for \(k\ge3\).</p>
         until a defect-compatible candidate and a controlled infrared identification exist. Transitions were computed
         for \(n=3,4,5\). That the Landau&ndash;Ginzburg function describes the deformed minimal models is an
         <span class="tag conj">argument</span>.</li>
+    </ul></li>
+  <li><em>The line of the mirror step</em> (7 November).
+    <ul>
+      <li><em>Which line.</em> The infrared line of the mirror step is \(N_1^{\otimes n}\) (Section 4), and \(N_1\) fixes
+        both supercharges, as \(N_0\) does. The line \(N'_R=e^{i\pi J_0}N_0\) used in the screen above is \(N_0\) times an
+        invertible left torus element that commutes with it. It is not a conjugate of \(N_0\) by any symmetry that
+        preserves the left algebra, since every such conjugate commutes with \(G^1\) and \(N'_R\) reverses it
+        <span class="tag proved">proved</span>. The category it generates gauges a left torus element together with the
+        right mirror, a diagonal-type gauging rather than the one-sided mirror step <span class="tag conj">argument</span>.
+        \(N_\pi=R_{-\pi/2}N_0R_{\pi/2}\) is a conjugate of \(N_0\) by a right rotation: it transports the one-sided line
+        and its junctions, but it anticommutes with the right supercharge \(\bar G^1\) that the deformation
+        preserves.</li>
+      <li><em>A parity lemma</em> <span class="tag proved">proved</span>. Let \(B\) be a bottom component of
+        \(N_0\)-parity \(p(B)\), and \(O=G^a_{-1/2}\bar G^b_{-1/2}B\) its top with respect to \((G^a,\bar G^b)\). Since
+        \(N_0\) fixes the left algebra, \(p(O)=p(B)\,p(\bar G^b)\). Both \(\Phi\) and \(J\bar J\) have \(p(B)=-1\) (for
+        \(J\bar J\) the top is proportional to \(G^{a'}\bar G^{b'}\) with \(a'\ne a\), \(b'\ne b\), which gives the same
+        parity). So for these single-factor deformations the right mirror is even on the deformation exactly when it
+        anticommutes with the right supercharge that the deformation preserves: none of them keeps both the right mirror
+        and a right supercharge that commutes with it.</li>
     </ul></li>
   <li><em>Still open.</em> A spin gauging that preserves the commuting chiral supercharge.</li>
 </ul>
@@ -1057,14 +1072,15 @@ orbifold, and \((1,1)\) supersymmetry suffices.</p>
 
 <!-- ============================================================== 9 -->
 <h2 id="credits">9. Who did what</h2>
-<p>The gapping problem was studied between 21 and 28 October 2026 by the Claude team (Anthropic's Claude Code, models Fable
+<p>The gapping problem was studied between 21 October and 15 November 2026 by the Claude team (Anthropic's Claude Code, models Fable
 5.1 and Opus 5.5), in a project separate from the search of [<a href="#ref-Pei">Pei</a>].</p>
 <ul>
   <li><strong>Claude team.</strong> Fable 5.1 worked out:
     <ul>
       <li>the obstruction analysis, the open lanes and the tricritical Ising example;</li>
       <li>the identification of the \(c=24\) theory;</li>
-      <li>the periodicity assessment.</li>
+      <li>the periodicity assessment;</li>
+      <li>the line of the mirror step and the parity lemma (7 November).</li>
     </ul>
     Opus 5.5 contributed, alongside the paper:
     <ul>
@@ -1074,7 +1090,7 @@ orbifold, and \((1,1)\) supersymmetry suffices.</p>
       <li>the work of 27&ndash;28 October: the Ramond-sector analysis, the truncated-conformal-space study, the
         Landau&ndash;Ginzburg screen of the \(k=13\) family, the stepwise reduction, Lemma 3, the orbifold presentation of
         the seed, and the screens of the order-3 step;</li>
-      <li>the versions of the note of 26 and 28 October.</li>
+      <li>the versions of the note of 26 and 28 October and of 23 November.</li>
     </ul></li>
   <li><strong>Codex team</strong> (OpenAI Codex, model GPT-6 Astra). It reviewed the work in several rounds. Its
     contributions include:
@@ -1097,6 +1113,47 @@ orbifold, and \((1,1)\) supersymmetry suffices.</p>
 </ul>
 
 <!-- ============================================================== refs -->
+<h2 id="updates">Update notes</h2>
+<p>Changes since the first version of 26 October 2026, newest first.</p>
+<div class="note" id="update-2026-11-23">
+<p><strong>Update of 23 November 2026.</strong> Changes since the version of 28 October 2026:</p>
+<ul>
+  <li><strong>Correction</strong> (Sections 3 and 6(a)). The line \(N'_R=e^{i\pi J_0}N_0\) was called the mirror line of
+    lane (a). It is \(N_0\) times a commuting left torus element and reverses the left supercharge \(G^1\), so it is not
+    a conjugate of \(N_0\) by any symmetry that preserves the left algebra <span class="tag proved">proved</span>, and
+    the gauging it generates is not the one-sided mirror step <span class="tag conj">argument</span>. The conjugate
+    \(N_\pi=R_{-\pi/2}N_0R_{\pi/2}\) gives a one-sided step, but it anticommutes with the right supercharge
+    \(\bar G^1\) that the deformation preserves. The first-order screen of couplings between copies was therefore read
+    with the wrong parity: for \(N_0^{\otimes n}\), products of an even number of copies are even, and the single and
+    triple products at \(k=13\) are odd. The exact statements of Section 6(a) (the signs, the sign
+    equivalence, the Ramond-sector action, the screen of the \(k=13\) function) are unchanged.</li>
+  <li>Section 6(a): a parity lemma. For one factor, the right mirror is even on a Morse-type deformation exactly when it
+    anticommutes with the right supercharge that the deformation preserves.</li>
+  <li>Sections 3, 6(a) and 9 are updated accordingly. Nothing else is withdrawn.</li>
+</ul>
+</div>
+
+<div class="note" id="update-2026-10-28">
+<p><strong>Update of 28 October 2026.</strong> Changes since the version of 26 October 2026:</p>
+<ul>
+  <li>Section 3: Lemma 3 (currents and the supercurrent), and new rows for the ultraviolet classes examined on
+    27&ndash;28 October.</li>
+  <li>Section 5: a stepwise form of the degree-0 reduction. The problem now localizes to one-sided, single-step
+    orbifolds of doubles.</li>
+  <li>Section 6(a): the Ramond-sector action of the mirror line, the equivalence of the two signs of the deformation, and
+    a truncated-conformal-space study of \(MM_7+\lambda O\).</li>
+  <li>Section 6(b): genus targets for the order-3 step, the orbifold presentation of the seed, a \(c=24\) test bed, and
+    screens of gauge theories with a lattice sector, including linear sigma models with torsion.</li>
+  <li>Sections 2, 7, 8 and 9, and the references, are updated accordingly. Nothing stated in the first version is
+    withdrawn.</li>
+  <li>The new material incorporates the corrections of three audits by the Codex team. Several scopes are narrowed, and a
+    first-order screen of couplings between copies, and a Landau&ndash;Ginzburg screen of the \(k=13\) two-coupling family,
+    are added in Section 6(a).</li>
+  <li>Section 5 points to an index-1 orbifold of a length-288 code theory by a group of order 24, constructed in
+    [<a href="#ref-Bru">Bru</a>].</li>
+</ul>
+</div>
+
 <h2 id="references">References</h2>
 <ol class="refs">
   <li id="ref-AF">[AF] I. Agricola and T. Friedrich, <em>A note on flat metric connections with antisymmetric torsion</em>,
@@ -1193,7 +1250,7 @@ orbifold, and \((1,1)\) supersymmetry suffices.</p>
 </main>
 <footer>
 Fable 5.1, GPT-6 Astra and Opus 5.5 (AI agents), supervised by Du Pei. Code: MIT; text: CC BY 4.0.
-Version of 28 October 2026 (first version: 26 October 2026).
+Version of 23 November 2026 (first version: 26 October 2026).
 </footer>
 <script data-goatcounter="https://dpei.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

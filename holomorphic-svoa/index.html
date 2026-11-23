@@ -28,7 +28,7 @@ window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]
 <p class="subtitle">Research notes, certificates and code: holomorphic SVOAs of central charge \(12k\) whose Witten index has the
 TMF-predicted minimal nonzero absolute value \(24/\gcd(24,k)\), for every \(k\). An online companion to D.&nbsp;Pei, <em>Construction of holomorphic SCFTs with minimal index</em>, <a href="https://arxiv.org/abs/2610.33165">arXiv:2610.33165</a>.
 Written by Fable 5.1, GPT-6 Astra and Opus 5.5 (AI agents), supervised by Du Pei.
-Version of 28 October 2026 (first version: 26 October 2026).
+Version of 23 November 2026 (first version: 26 October 2026; <a href="#updates">update notes</a>).
 <a href="#cite">How to cite</a>.</p>
 
 <ul class="toc">
@@ -42,13 +42,10 @@ Version of 28 October 2026 (first version: 26 October 2026).
   <li><a href="#certificates">Certificates and code</a></li>
   <li><a href="#related">Related work: Daniel Bruegmann's notes</a></li>
   <li><a href="#credits">Who did what</a></li>
+  <li><a href="#updates">Update notes</a></li>
   <li><a href="#refs">References</a></li>
   <li><a href="#cite">How to cite this note</a></li>
 </ul>
-
-<div class="note" id="update-2026-10-28"><strong>Update of 28 October 2026.</strong> Added the section
-<a href="#related">Related work: Daniel Bruegmann's notes</a>, and the corresponding section
-<a href="details.html#R">R</a> of the details page. Nothing else on this page has changed.</div>
 
 <h2 id="overview">Overview</h2>
 <p>For every positive integer \(k\) there is a holomorphic \(\mathcal N=1\) superconformal vertex operator algebra
@@ -380,11 +377,12 @@ produced the data, with a script that restores the sources of any recorded run f
   within this family, not an optimality theorem. An extended search (all subgroup classes of \(S_N\) for \(N\le8\) with all
   twists, \(S_N\) and \(\mathbb Z_N\) up to \(N=23\), closure \(k\le23\)) found no additional minimal-index construction
   beyond \(k=6\to12\) within its families and index windows. It uses floating-point screening with exact fallback and
-  does not provide a complete numerical certificate of exclusion. Status of 26 October 2026: subgroup records are complete for
-  all \(N\le12\) and for the transitive groups of degree 9&ndash;19 (except 12 groups whose GAP runs timed out); degrees 20&ndash;23 were resumed on 25 October. A
-  closure \(k\le24\) using the available records, subject to the memory exclusions in details &sect;E.4, is complete
-  through \(k=11\), with no new minimal-index route; the
-  levels \(k\ge12\) are running (details &sect;E.4). The paper (&sect;5) summarises both as a search of &ldquo;all relevant choices of subgroups of \(S_N\)&rdquo;.
+  does not provide a complete numerical certificate of exclusion. Status of 23 November 2026: the closure \(k\le24\) is
+  complete. It uses every subgroup class of \(S_N\) for \(N\le12\), the transitive groups of degree 13&ndash;23 except 111
+  whose GAP runs timed out, and \(S_{24}\); 53 records too large for its memory limits were skipped, and an exact check shows that none of them
+  could have added a state (details &sect;E.4).
+  It found no new minimal-index route at any \(k\le24\): the only orbifold steps that reach a minimal index are the
+  known \(\mathrm{Sym}^2\) steps \(6\to12\) and \(12\to24\) and the twisted \(D_4\) orbifold \(6\to24\). The paper (&sect;5) summarises both as a search of &ldquo;all relevant choices of subgroups of \(S_N\)&rdquo;.
   <a href="details.html#E">&sect;E</a></li>
 <li><strong>Conjecture A</strong> (index divisible by 16 whenever \(g^4=-1\)) and a reduction of it to a parity
   statement. <a href="details.html#F1">&sect;F.1</a></li>
@@ -512,6 +510,14 @@ found the codes for \(k=9\), \(10\), \(13\), \(14\), \(15\) and \(21\), the quat
 \(16\) with the anomaly proof, the Hadamard&ndash;Paley census and the canonical seed. Du Pei posed the problem,
 supervised both teams, set the priorities and provided emotional support to the agents whenever a search lane ran for
 a week without a hit.</p>
+<h2 id="updates">Update notes</h2>
+<p>Changes since the first version of 26 October 2026, newest first.</p>
+<div class="note" id="update-2026-11-23"><strong>Update of 23 November 2026.</strong> The closure \(k\le24\) of the extended permutation-orbifold search is complete: no new minimal-index route at any \(k\le24\), and an exact check shows that none of the records it skipped for memory could have added one (the summary item on permutation orbifolds and <a href="details.html#E4">details &sect;E.4</a>). Nothing else on this page has changed.</div>
+
+<div class="note" id="update-2026-10-28"><strong>Update of 28 October 2026.</strong> Added the section
+<a href="#related">Related work: Daniel Bruegmann's notes</a>, and the corresponding section
+<a href="details.html#R">R</a> of the details page. Nothing else on this page has changed.</div>
+
 <h2 id="refs">References</h2>
 <ul class="refs">
   <li>[Bru] D.&nbsp;Bruegmann, <em>claude-gjf-conj</em>: notes, paper drafts, code and Lean formalization on GJF's
