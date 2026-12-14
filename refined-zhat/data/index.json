@@ -1,0 +1,596 @@
+{
+ "about": "Machine-readable index of the data/ and code/ folders that accompany the online notes for 'On Refined BPS Invariants of 3-Manifolds'. Every dataset lists its files, its schema field by field, the page statements it supports, the script that writes it, the command that regenerates it, and the verifier with its quick and full runtimes.",
+ "root": "data/ and code/ are relative to the folder that contains this file (data/) and its sibling code/.",
+ "conventions": {
+  "rationals": "strings \"p/q\" (a bare integer when the denominator is 1)",
+  "series": "{\"delta\": \"p/q\", \"terms\": [[i, j, c], ...]} means sum c q^(delta+i) t^j",
+  "manifolds": "[e0, [[a1, b1], ...]] normalised Seifert invariants, and/or the plumbing as (weights, edges) with |H_1| and its invariant factors",
+  "arithmetic": "exact (integers, fractions, sympy) except in the numerical tables, where the precision is stated in the dataset README",
+  "paper_numbers": "equations are cited by their printed numbers (1.1), (3.1), (5.27); page sections by their letters (D.3.1, F.3.2)"
+ },
+ "datasets": {
+  "further3": {
+   "dataset": "further3",
+   "files": [
+    "data/further3/README.md"
+   ],
+   "schema": {
+    "format": "no data files: every number is recomputed at run time from code/zhat.py, from code/further3/e8eng.py (an independent engine for the one-chamber series of a plumbing), from the paper's closed forms and from data/operators/classical_limits.json",
+    "inputs": "code/zhat.py, code/further3/e8eng.py, data/operators/classical_limits.json, the polynomials and labels printed on the page (3.3.1)",
+    "output": "one block per check with the statement it supports, what it proves and what it does not"
+   },
+   "conventions": {
+    "q_t": "u = 1/t, x = q^{1/2}; the reduced series S of the paper (leading term 1)",
+    "arithmetic": "truncated q-series modulo two primes (1000003, 1000033) or exact integers; sympy for the symbolic termwise mirrors; the level-one sums modulo 2^61-1 and in exact rational arithmetic",
+    "statements": "numbered as on the page further/3_qser.html, 3.1.1 to 3.4.2"
+   },
+   "supports": [
+    "further 3.1.1, 3.1.2, 3.1.3, 3.1.5, 3.1.6, 3.1.7, 3.1.8: the q-series identities of the one-line sum and the plumbing series",
+    "further 3.1.9 at t = 1 and the shift identity (the coloured plumbing comparison only for c = 0)",
+    "further 3.2.2 and 3.2.3 (level one for SU(2)-SU(5), large and boundary level), two implementations",
+    "further 3.3.1 and 3.3.2 (character variety, t = 1 fibres, Galois interpolation), five spheres and Sigma(2,3,19)",
+    "further 3.4.1 and 3.4.2 (divergence of the termwise mirror image at k = 2, three quadratic fields)"
+   ],
+   "script": "code/further3/verify_further3.py",
+   "engine": "code/zhat.py, code/further3/e8eng.py",
+   "command": "python3 code/further3/verify_further3.py --full",
+   "command_runtime": "about 11 minutes (measured)",
+   "verify": {
+    "quick": "python3 code/further3/verify_further3.py --quick",
+    "full": "python3 code/further3/verify_further3.py --full",
+    "quick_runtime": "about 3 minutes (measured)",
+    "full_runtime": "about 11 minutes (measured)"
+   },
+   "findings": [
+    "the q-series identities of 3.1 hold at the truncations of the table in data/further3/README.md, modulo two primes",
+    "the one-chamber series of the E8 plumbing equals the one-line sum in u^0..u^9 through q^130 (904 nonzero coefficients) and equals the closed form P235 through q^240 at t = 3, 5, 1/7, 1; the same engine reproduces P237",
+    "the level-one product formula of 3.2.3 holds for SU(2), SU(3) completely and for SU(4), SU(5) at the stated t-adic orders, in two independent implementations"
+   ],
+   "size": "no data files, about 190 kB of code",
+   "data_folder": "data/further3",
+   "code_files": [
+    "code/further3/charvar.py",
+    "code/further3/e8eng.py",
+    "code/further3/e8ind.py",
+    "code/further3/k2mock.py",
+    "code/further3/level_one.py",
+    "code/further3/level_one_ind.py",
+    "code/further3/poincare.py",
+    "code/further3/qlib.py",
+    "code/further3/s237.py",
+    "code/further3/verify_further3.py"
+   ],
+   "size_bytes": 149700
+  },
+  "series": {
+   "dataset": "series",
+   "files": [
+    "data/series/README.md",
+    "data/series/brieskorn.jsonl",
+    "data/series/sigma237.jsonl",
+    "data/series/chambers.jsonl",
+    "data/series/pair_labels.jsonl",
+    "data/series/pair_spin_block.jsonl"
+   ],
+   "schema": {
+    "format": "JSON Lines, one record per line",
+    "manifold": {
+     "vertices": "list of strings: the plumbing weights a_v",
+     "edges": "list of [u, v]: the edges of the tree, indices into vertices",
+     "degrees": "list of ints: d_v",
+     "determinant": "string: det of the linking matrix M (M_vv = a_v, M_uv = 1 for an edge)",
+     "H1_order": "int: |det M|, the number of labels",
+     "H1_invariant_factors": "list of ints > 1: invariant factors of H1 = Z^s / M Z^s"
+    },
+    "series": {
+     "delta": "rational string: the overall exponent of q",
+     "terms": "list of [i, j, c]: c q^(delta + i) t^j, i, j, c rational strings",
+     "series_absolute": "Zhat_a itself, including q^((2-gamma)/4)",
+     "series_reduced": "only in brieskorn.jsonl: q^{-(2-gamma)/4} times series_absolute, the S of (3.5)"
+    },
+    "other_fields": [
+     "name",
+     "gamma",
+     "prefactor_q",
+     "label",
+     "truncation",
+     "external_check",
+     "note",
+     "chamber",
+     "colour",
+     "model",
+     "unrefined_chamber"
+    ]
+   },
+   "conventions": {
+    "q_t": "two independent variables q and t; the Macdonald parameter is t_Macdonald = qt and does not appear",
+    "labels": "a_v = d_v - 2 mod 2, modulo 2M Z^s; unique for an integral homology sphere, where the default is a = dtilde",
+    "normalisation": "equations (1.2)-(1.5) with the constant term at z_v -> 0; the equivalent sum (3.1)-(3.2) over m >= 0 is used",
+    "prefactor": "q^((2-gamma)/4) with gamma of (3.3); series_reduced divides it out",
+    "arithmetic": "exact (integers and fractions.Fraction); floats only in the pruning bounds of the lattice enumeration"
+   },
+   "supports": [
+    "details H.1 (five Brieskorn spheres: table and both prose statements), paper (1.9), Theorem 6, (5.19), (3.1)-(3.5)",
+    "details H.2 'Sigma(2,3,7): (1.9)', paper (1.9)",
+    "details H.2 'two chambers ... (3.23)', paper (1.1) and (3.23)",
+    "details H.2 'the pair A, B: (1.14), (3.18), (3.19)' and details D -- the sums over the 49 labels and the block (1.14) of A"
+   ],
+   "script": "code/series/make_series.py",
+   "engine": "code/zhat.py",
+   "command": "python3 code/series/make_series.py",
+   "command_runtime": "about 2 minutes",
+   "verify": {
+    "quick": "python3 code/series/verify_series.py --quick",
+    "full": "python3 code/series/verify_series.py --full",
+    "quick_runtime": "4.5 minutes (measured)",
+    "full_runtime": "about 5 minutes (measured)"
+   },
+   "findings": [
+    "the table of details H.1 (five Brieskorn spheres, reduced series S of (3.5)) is reproduced exactly through q^8, and so are the two prose statements of H.1",
+    "the two chambers of (3.23) are reproduced, including 3q^{1/2}+3q^{3/2}-q^{5/2}+2q^{7/2}+q^{9/2} for the chamber expanded at infinity at the -1 vertex",
+    "the pair A, B: the sums over the 49 labels are reproduced (they start with q^{-17/14} and differ first at q^{-1/2}, as details D prints), and so is the spin-structure block of A, i.e. (1.14); the block of B was not reproduced"
+   ],
+   "size": "about 12 kB of data, about 110 kB of code",
+   "data_folder": "data/series",
+   "code_files": [
+    "code/zhat.py",
+    "code/series/make_series.py",
+    "code/series/verify_series.py"
+   ],
+   "size_bytes": 70443
+  },
+  "census": {
+   "dataset": "census",
+   "files": [
+    "data/census/seifert_manifolds.csv.gz",
+    "data/census/coincidence_groups.jsonl",
+    "data/census/fourfib_refined.csv",
+    "data/census/README.md"
+   ],
+   "schema": {
+    "seifert_manifolds.csv.gz": {
+     "id": "row number (0-based)",
+     "e0": "integer, centre of the Seifert data",
+     "nfib": "3 or 4",
+     "alpha1..4, omega1..4": "normalised Seifert invariants, sorted; 2 <= alpha <= 13, gcd(alpha, omega) = 1",
+     "e": "e0 + sum omega/alpha as \"p/q\", negative",
+     "H1": "|H_1| = |e| prod alpha, <= 200",
+     "H1_invariants": "JSON list of invariant factors > 1",
+     "weights, edges": "JSON star plumbing, centre 0",
+     "manifold": "[e0, [[alpha, omega], ...]]"
+    },
+    "coincidence_groups.jsonl": {
+     "group": "0-based index",
+     "nfib, H1, H1_invariants": "common to the members",
+     "members, manifolds, pairs": "ids, Seifert data, all pairs",
+     "certificate": "{det, period = 2P, pre, digest, member_digests, labels, entries = [[count, [[d, r, A, L, K, factor], ...]], ...]} (D.6.1)",
+     "affine_test": "[{pair, affine: {group_isomorphic, affine_matches, maps_tested, exhaustive}, brute_force: {maps_tested, affine_matches, exhaustive}}] at cut-off x0 + 60 (D.3.1); affine_matches = 0 for all 260 pairs",
+     "refined_separation": "[{pair, t, kind, ...}] (D.4, D.5): kind = \"blocks\" for the three-fibre pairs {bound, digest, lowest_exponent, different, first_level, witness}; kind = \"level\" for the four-fibre pairs {bound = smallest separating truncation, different, first_level, source}"
+    },
+    "fourfib_refined.csv": {
+     "id_a, id_b": "the pair, id_a < id_b",
+     "t": "1/2",
+     "separates_at": "smallest truncation X in {23/5, 8, 12, 16, 24} at which the refined blocks differ",
+     "first_level": "exponent of the first difference, where available"
+    }
+   },
+   "supports": [
+    "details D.1",
+    "details D.2",
+    "details D.3",
+    "details D.3.1: all 260 pairs, no affine bijection of the H_1-torsors matches the blocks at the cut-off",
+    "details D.4",
+    "details D.5 (level table; the blocks themselves are not recomputed for four fibres)",
+    "details D.6",
+    "details D.6.1",
+    "details D.7 (indirectly, pair A and B)",
+    "summary page: the census (41,729; 260 pairs; 92 groups; 11/25 and 81/235)"
+   ],
+   "script": "code/census/make_census.py",
+   "command": "python3 code/census/make_census.py --full",
+   "verify": {
+    "quick": "python3 code/census/verify_census.py --quick",
+    "full": "python3 code/census/verify_census.py --full",
+    "full_runtime": "about 33 minutes (41,729 manifolds re-enumerated and re-fingerprinted, 92 certificates, 260 labelled tests, refined checks)",
+    "quick_runtime": "about 1 minute"
+   },
+   "data_folder": "data/census",
+   "code_files": [
+    "code/census/censuslib.py",
+    "code/census/affine.py",
+    "code/census/refined.py",
+    "code/census/make_census.py",
+    "code/census/verify_census.py"
+   ],
+   "size_bytes": 1164888,
+   "exhaustive_search": "all 260 labelled tests are complete: where the product of the candidate sets is below 3*10^6 the flat enumeration is used, otherwise a pruned depth-first search that tries the images of the generators in turn and drops a partial map at the first label with the wrong block (4 pairs, 256 to 1752 nodes each)"
+  },
+  "operators": {
+   "dataset": "operators",
+   "title": "difference equations in t for refined series, and their q-Gosper / row certificates",
+   "files": [
+    "data/operators/README.md",
+    "data/operators/sigma237_order4.json",
+    "data/operators/sigma235_order3.json",
+    "data/operators/sigma2313_order7.json",
+    "data/operators/sigma257_order7.json",
+    "data/operators/classical_limits.json"
+   ],
+   "schema": {
+    "format": "JSON, one record per file (no JSON Lines here: every file is small)",
+    "rationals": "strings \"p/q\"; all coefficients in these files are integers",
+    "manifold": "{name, seifert: [e0, [[a1,b1],...]] (normalised, 0 <= b_i < a_i), h1_order, h1_invariants}",
+    "operator": "{form, order, shift 't -> q t', max_t_degree, max_q_degree, min_q_degree, normalisation, coefficients, source}",
+    "operator.coefficients": "[{j, t, q0, c}]: the term q^{q0+k} t^t of b_j(q,t) has coefficient c[k]; b_j = sum over its records",
+    "operator_equation": "sum_j b_j(q,t) S(q, q^j t) = 0; for Sigma(2,3,13) equivalently sum_j b_j(q,t) (qt;q)_j S(q,q^j t) = 0",
+    "modular_record": "{operator.primes: {\"<p>\": {q0, b: {j: [[i, coeff]]}, annihilates_to, nullity}}, psi_data.values: {\"<p>\": psi_0..psi_140}, minimality}",
+    "classical_limit": "curves.<M>.C = [[y-deg, t-deg, coeff]] for sum_j b_j(1,t) y^j; factorisation (strings), y_degree",
+    "certificate_row": "{statement, target: {d: [[q-exp, z-exp, coeff]]}, row_coefficients: same}; identity c_d = -q^6 b_d prod_{i=d}^{3}(1-z q^-i), z = q^N",
+    "certificate_gosper": "{relation, coefficients: [{j, terms: [[q-exp, t-exp, coeff]]}], certificate: formulas of tau_j, F, R, A, B, T and the identity, classical_limit.curve}"
+   },
+   "supports": [
+    "details B.7 -- row certificate of the order-4 equation of Sigma(2,3,7): data/certificates/sigma237_row.json, data/operators/sigma237_order4.json",
+    "details B.0 (table of statements) -- Theorem on the recursion of Sigma(2,3,7), proved given the closed form",
+    "details F.3.1 -- the eight insertion sums S^{[j]} lie in a 7-dimensional module and satisfy one relation",
+    "details F.3.2 -- the relation sum_j c_j S^{[j]} = 0 and its explicit q-Gosper certificate T(Z)",
+    "details F.3.3 -- the classical curve P(t,x) of Sigma(2,3,13) and its t = 1 fibre",
+    "details F.5 -- order exactly 7 for Sigma(2,3,13); the order of the t-recursion of the other spheres",
+    "further 3.3 -- q -> 1 limits of the difference equations: the classical curves",
+    "further 3.3.4(a) -- the order-7 equation of Sigma(2,3,13) (deg_t <= 12, deg_q <= 43), its content c(t) P(t,y), and the computed order-7 relation of Sigma(2,5,7)",
+    "paper Theorem 7, eq. (5.27) -- the order-4 q-difference equation of Sigma(2,3,7)",
+    "paper eq. (5.29) -- the order-3 q-difference equation of Sigma(2,3,5)",
+    "paper eqs. (5.30)-(5.33) -- the classical curves of Sigma(2,3,7) and Sigma(2,3,5)"
+   ],
+   "script": "code/operators/build_operators.py",
+   "command": "python3 code/operators/build_operators.py",
+   "verify": {
+    "quick": "python3 code/operators/verify_operators.py --quick",
+    "quick_runtime": "about 45 seconds",
+    "full": "python3 code/operators/verify_operators.py --full",
+    "full_runtime": "about 21 minutes (measured)"
+   },
+   "not_included": [
+    "the Neumann-block recursion of L(p,1) (details F.2.3(5)) and the lens-space t-difference equations of further 2.8.3: they need the Neumann-block engine, not the closed forms used here",
+    "periodicity certificates of the census (a different dataset)"
+   ],
+   "data_folder": "data/operators",
+   "code_files": [
+    "code/operators/qlib.py",
+    "code/operators/build_operators.py",
+    "code/operators/verify_operators.py",
+    "code/operators/cert2313_exact.py"
+   ],
+   "size_bytes": 130615
+  },
+  "certificates": {
+   "dataset": "certificates",
+   "data_folder": "data/certificates",
+   "files": [
+    "data/certificates/README.md",
+    "data/certificates/sigma237_row.json",
+    "data/certificates/sigma2313_gosper.json",
+    "data/certificates/sigma2313_order7_cert.json.gz"
+   ],
+   "code_files": [
+    "code/operators/qlib.py",
+    "code/operators/build_operators.py",
+    "code/operators/verify_operators.py",
+    "code/operators/cert2313_exact.py"
+   ],
+   "schema": {
+    "certificate_row": "{statement, target: {d: [[q-exp, z-exp, coeff]]}, row_coefficients: same}; identity c_d = -q^6 b_d prod_{i=d}^{3}(1-z q^-i), z = q^N",
+    "certificate_gosper": "{relation, coefficients: [{j, terms: [[q-exp, t-exp, coeff]]}], certificate: formulas of tau_j, F, R, A, B, T and the identity, classical_limit.curve}",
+    "certificate_order7": "gzip JSON {dataset, kind, manifold, operator, statement, lo, hi, counts, numerators: [{n, terms: [[q-exp, Q-exp, coeff]]}]}: N_n = D_n u_n, D_n = prod_{k=-24}^{n}(q^{k+1}Q^2-1), witness U = sum_n u_n X^n of Lambda = A(X)U(qX) - B(X/q)U(X)"
+   },
+   "supports": [
+    "details B.7 -- the row certificate of the order-4 equation of Sigma(2,3,7)",
+    "details F.3.2 -- the eight insertion sums and the q-Gosper certificate of their relation",
+    "details F.5, further 3.3.4(a) -- the exact q-Gosper certificate of the order-7 equation of Sigma(2,3,13) (check 2313-cert-stored; regenerate with python3 code/operators/cert2313_exact.py --write-cert)"
+   ],
+   "script": "code/operators/build_operators.py",
+   "command": "python3 code/operators/build_operators.py",
+   "verify": {
+    "quick": "python3 code/operators/verify_operators.py --quick",
+    "quick_runtime": "about 45 seconds",
+    "full": "python3 code/operators/verify_operators.py --full",
+    "full_runtime": "about 20 minutes (measured)"
+   },
+   "size_bytes": 351916,
+   "shares_code_with": "operators"
+  },
+  "roots_of_unity": {
+   "dataset": "roots_of_unity",
+   "files": [
+    "data/roots_of_unity/README.md",
+    "data/roots_of_unity/ct_values.csv",
+    "data/roots_of_unity/e3_gauss_reciprocity.csv",
+    "data/roots_of_unity/e4_dictionary.csv",
+    "data/roots_of_unity/e4_refined_cs.csv",
+    "data/roots_of_unity/e4_wall_ratio.csv",
+    "data/roots_of_unity/e5_frozen.jsonl"
+   ],
+   "schema": {
+    "ct_values.csv": {
+     "g": "genus of the single vertex (2..6)",
+     "ct_exact": "CT_y (2i sin pi y)^{2-2g} as an exact rational \"p/q\"",
+     "ct_numeric": "the same value from an independent numerical Laurent expansion (20 digits)",
+     "ct_float": "the exact value as a float"
+    },
+    "e3_gauss_reciprocity.csv": {
+     "g": "genus",
+     "p": "degree of the circle bundle over Sigma_g (p>=1)",
+     "K": "root of unity q = e(1/K)",
+     "left_re": "real part of the 2K-label sum (20 digits)",
+     "left_im": "imaginary part",
+     "right_re": "real part of the Gauss sum of the regularised blocks",
+     "right_im": "imaginary part",
+     "rel_dev": "|left-right|/max(|left|,|right|)",
+     "omitted_re": "real part of CT_g(1+e(-pK/4)), the value carried by the two singular labels",
+     "omitted_im": "imaginary part",
+     "regular_only_re": "real part of the left side with the two singular labels omitted",
+     "regular_only_im": "imaginary part",
+     "dev_regular": "relative deviation of regular_only from right - omitted"
+    },
+    "e4_dictionary.csv": {
+     "b": "refinement parameter b = beta+1 (1..4)",
+     "lam": "label lambda (0..9)",
+     "dictionary_exact": "Shat_lambda^2/g_lambda = (-1)^b q^{-b(b-1)/2} Delta_b(q^{lambda+b}) cancelled to zero exactly",
+     "rogers_exact": "M_lambda(t^rho) = q^{-lambda b/2}(q^{2b};q)_lambda/(q^b;q)_lambda cancelled to zero exactly"
+    },
+    "e4_refined_cs.csv": {
+     "beta": "integer refinement exponent, t = q^beta",
+     "K": "level, q = e(1/K)",
+     "g": "genus",
+     "p": "degree",
+     "nonwall_re": "real part of the non-wall part of the left side of E.3.2 (20 digits)",
+     "nonwall_im": "imaginary part",
+     "rhs_re": "real part of 2(-1)^{g-1}c_K^{g-1}Z_AS(g,p)",
+     "rhs_im": "imaginary part",
+     "dev_split": "relative deviation of the two",
+     "wall_re": "real part of the wall sum with Laurent constant terms",
+     "wall_im": "imaginary part",
+     "Wg_re": "real part of the printed W_g(p)",
+     "Wg_im": "imaginary part",
+     "dev_wall": "relative deviation of the two"
+    },
+    "e4_wall_ratio.csv": {
+     "K": "level",
+     "K_mod_4": "K mod 4",
+     "ratio_abs": "|W_g(p)/(2(-1)^{g-1}c_K^{g-1}Z_AS(g,p))| at beta=1, g=2, p=1 (12 digits)"
+    },
+    "e5_frozen.jsonl": {
+     "tree": "name of the presentation",
+     "weights": "vertex weights a_v < 0",
+     "edges": "edges as pairs of vertex indices",
+     "genera": "genus g_v of each vertex",
+     "beta": "refinement exponent",
+     "K": "level",
+     "s": "number of vertices",
+     "genus": "sum of the genera",
+     "det": "det M (+-1)",
+     "X": "(dtilde, M^{-1} dtilde) with dtilde_v = d_v - 2 + 2 g_v",
+     "satisfies_H": "whether the presentation satisfies hypothesis (H) of E.5.1",
+     "M_re": "real part of the frozen value M_zeta (label form E.5.2, 20 digits)",
+     "M_im": "imaginary part",
+     "pred_re": "real part of the right side of E.5.1",
+     "pred_im": "imaginary part",
+     "ratio_re": "real part of M_zeta/prediction",
+     "ratio_im": "imaginary part"
+    }
+   },
+   "supports": [
+    "details E.3.1 (regularised sums, Hurwitz values)",
+    "details E.3.2 (Gauss reciprocity for zeta-regularised blocks; constant terms CT_g)",
+    "details E.4.1 (coefficients at the root of unity, wall constant terms c_n(g))",
+    "details E.4.2 (the dictionary, the split into refined CS and wall terms, the wall term W_g(p))",
+    "details E.4 (the size of the wall term; the finite part of the radial expansion is NOT reproduced)",
+    "details E.5.0 (the frozen value), E.5.1 (the second evaluation, hypothesis (H), counterexamples)",
+    "paper eq. (4.6) (eq:genusint), whose t=1 / t=q^beta specialisations these are",
+    "paper Theorem 4 (thm:radial) and Proposition 5 (prop:finite), whose radial limits these support"
+   ],
+   "script": "code/roots_of_unity/build_roots_of_unity.py",
+   "command": "python3 code/roots_of_unity/build_roots_of_unity.py",
+   "verify": {
+    "quick": "python3 code/roots_of_unity/verify_roots_of_unity.py --quick",
+    "quick_runtime": "2 s",
+    "full": "python3 code/roots_of_unity/verify_roots_of_unity.py --full",
+    "full_runtime": "about 70 s"
+   },
+   "data_folder": "data/roots_of_unity",
+   "code_files": [
+    "code/roots_of_unity/rtu_core.py",
+    "code/roots_of_unity/rtu_state_sum.py",
+    "code/roots_of_unity/build_roots_of_unity.py",
+    "code/roots_of_unity/verify_roots_of_unity.py"
+   ],
+   "size_bytes": 217174
+  },
+  "asymptotics": {
+   "dataset": "asymptotics",
+   "files": [
+    "data/asymptotics/README.md",
+    "data/asymptotics/invariants.csv",
+    "data/asymptotics/fits.csv",
+    "data/asymptotics/g1_amplitudes.csv",
+    "data/asymptotics/g2_magnitude.csv",
+    "data/asymptotics/g3_phases.csv",
+    "data/asymptotics/g5_fibres.csv"
+   ],
+   "schema": {
+    "invariants.csv": {
+     "sphere": "Sigma(p1,p2,p3)",
+     "beta": "refinement exponent as a string (0, 1/4, 1/3, 1/2, 2/3, 1, 2); b = beta+1",
+     "K": "level (300..599)",
+     "N": "K + 2b",
+     "tau_re": "real part of the kappa-normalised refined invariant tau_inv (double precision)",
+     "tau_im": "imaginary part"
+    },
+    "fits.csv": {
+     "sphere": "Sigma(p1,p2,p3)",
+     "beta": "refinement exponent",
+     "label": "flat connection label m (0 = trivial connection)",
+     "CS": "-m^2/(4P), P = p1 p2 p3",
+     "power": "exponent s_alpha of N",
+     "a_re": "real part of the leading amplitude",
+     "a_im": "imaginary part",
+     "a_abs": "modulus",
+     "a_arg": "argument",
+     "residual": "||M c - z|| / ||z|| of the least-squares fit",
+     "residual_relative": "pointwise relative version of the same residual"
+    },
+    "g1_amplitudes.csv": {
+     "sphere": "Sigma(p1,p2,p3)",
+     "label": "m, 0 for the trivial connection",
+     "a_abs": "|a_alpha| / |a_theta| at b=1",
+     "a_arg": "arg(a_alpha/a_theta)",
+     "present": "the fit finds the component present (a_abs > 1e-3)",
+     "printed_present": "what the table of details G.1 prints"
+    },
+    "g2_magnitude.csv": {
+     "sphere": "Sigma(p1,p2,p3)",
+     "beta": "refinement exponent",
+     "label": "m",
+     "ratio": "fitted |a_alpha(b)/a_alpha(1)|",
+     "law": "(2 pi)^{-2 beta}/Gamma(2 beta+2) |Y_alpha(1)|^beta with |Y| from the printed fibre over t=1",
+     "rel_dev": "|ratio/law - 1|"
+    },
+    "g3_phases.csv": {
+     "sphere": "Sigma(p1,p2,p3)",
+     "beta": "refinement exponent",
+     "label": "m",
+     "theta": "arg(a_alpha(b)/a_alpha(1))/(pi beta), i.e. [Y<0] + 2 k_alpha modulo 2/beta",
+     "Y_neg": "whether Y_alpha(1) < 0"
+    },
+    "g5_fibres.csv": {
+     "sphere": "Sigma(p1,p2,p3)",
+     "label": "m",
+     "Y_re": "real part of 24 pi^2 a_alpha(2)/a_alpha(1)",
+     "Y_im": "imaginary part",
+     "Y_abs": "modulus",
+     "root_re": "real part of the nearest root of the printed fibre over t=1",
+     "root_im": "imaginary part",
+     "root_abs": "modulus of that root",
+     "dev": "|Y - root|"
+    }
+   },
+   "supports": [
+    "details G.1 (which flat connections contribute at b=1; |a_theta| = 1)",
+    "details G.2 (the magnitude law |a(b)/a(1)| = (2 pi)^{-2 beta}/Gamma(2 beta+2) |Y|^beta)",
+    "details G.5 (Y_alpha(1) = 24 pi^2 a_alpha(2)/a_alpha(1) against the fibre over t=1)",
+    "details G.3 (phases: only the part determined by beta <= 1/2 is reproduced)",
+    "paper eq. (5.32) (eq:curve) and eq. (5.33) (eq:curve235), the fibres over t=1 of the classical curves",
+    "paper section 5.3, last sentence (the refined Witten asymptotics of the three Brieskorn spheres)",
+    "paper eq. (5.35) (eq:periods) is NOT covered: the periods are not computed here"
+   ],
+   "script": "code/asymptotics/build_asymptotics.py",
+   "command": "python3 code/asymptotics/build_asymptotics.py",
+   "verify": {
+    "quick": "python3 code/asymptotics/verify_asymptotics.py --quick",
+    "quick_runtime": "0.4 s",
+    "full": "python3 code/asymptotics/verify_asymptotics.py --full",
+    "full_runtime": "3 s (the invariants are read from the stored table; a cold build of the table takes about 110 s)"
+   },
+   "data_folder": "data/asymptotics",
+   "code_files": [
+    "code/asymptotics/as_core.py",
+    "code/asymptotics/build_asymptotics.py",
+    "code/asymptotics/verify_asymptotics.py"
+   ],
+   "size_bytes": 580112
+  },
+  "proofs": {
+   "dataset": "proofs",
+   "files": [
+    "data/proofs/checks.csv",
+    "data/proofs/README.md"
+   ],
+   "schema": {
+    "format": "CSV (RFC 4180), UTF-8, one row per check, no timestamps or paths",
+    "fields": {
+     "section": "string: the numbered item of the details page (B.0.1, B.3.3, B.3.5-B.3.6, B.5, B.6, B.7, B.8, C.1, C.2-C.6)",
+     "script": "string: file in code/proofs/ that performs the check",
+     "status": "PASS or FAIL in the run that wrote the file",
+     "check": "string: the identity or comparison as printed by the script, with its parameters and truncation",
+     "proves": "string: one line on what the check establishes",
+     "does_not": "string: one line on what it leaves open"
+    },
+    "conventions": {
+     "arithmetic": "exact Fraction (or sympy for the symbolic rows of B.7) for polynomial and truncated-series identities, with the truncation printed per check; mpmath at 50 digits (30 for eq:star) for non-terminating sums and the sphere data",
+     "kernel_normalisation": "eq:kernel divided by the constant (qt;q)_inf; only powers of the kernel enter the tree series, so the constant cancels",
+     "bailey": "Bailey pair relative to a in the sense of C.1 / DLMF 17.12.3",
+     "plumbing": "star-shaped trees with integer weights; det C = 1 and leg orders are checked; the manifold is given by its Seifert invariants in the text of the details page",
+     "star": "S and T of B.6.8 with S normalised by (S^2)_00 = 1; b = 2"
+    }
+   },
+   "supports": [
+    "details B.0.1 (stable limits, Proposition prop:stable = paper prop:stable = 8)",
+    "details B.3.3 (Proposition prop:baileyform = paper prop:baileyform = 7; eigenvalue equation of Lemma 2; values of T_delta; comparison with paper eq:refined = 3.1)",
+    "details B.3.5-B.3.6 (seed identity of the left-handed trefoil at t = 1)",
+    "details B.5 (Proposition prop:unique = paper prop:unique = 6)",
+    "details B.6 (Proposition prop:finite = paper prop:finite = 5; paper eq:finite = 3.28, eq:star = 3.29)",
+    "details B.7 (Theorem thm:rec = paper thm:rec = 7; paper eq:S237 = 1.9, eq:rec237 = 5.27)",
+    "details B.8 (Proposition prop:sphere = paper prop:sphere = 10; paper eq:sphere = 6.18; twisted sum of B.8.5)",
+    "details C.1 (classical identities and DLMF locators)",
+    "details C.2 (two forms of the kernel series)",
+    "details C.3 (Taylor coefficients and Bailey partners, incl. S_j)",
+    "details C.4 (prop:product, paper eq:product = 3.10, three forms)",
+    "details C.5 (kernel form, paper eq:chain = 5.8)",
+    "details C.6 (Rogers' linearisation at integer degree)",
+    "details B.3.2 'Identities used' (QB, E, CV, T3, S6, S4, F, J0, S6_inf, BP, BL)",
+    "paper eq:kernel = 1.5, eq:local = 1.4, eq:refinedint = 1.2"
+   ],
+   "script": "code/proofs/verify_proofs.py",
+   "command": "python3 code/proofs/verify_proofs.py --quick",
+   "verify": {
+    "quick": "python3 code/proofs/verify_proofs.py --quick",
+    "quick_runtime": "about 4 minutes, 146 checks",
+    "full": "python3 code/proofs/verify_proofs.py --full",
+    "full_runtime": "about 17 minutes (B.8 alone about 14)"
+   },
+   "not_covered": [
+    "a proof of eq:star (paper 3.29) for all k; the data check it for k <= 60",
+    "B.3.3 for torus knots outside T(2,3), T(2,5), T(3,4), T(2,7), T(3,5) and k > 6",
+    "the generic-t form of Conjecture conj:minus beyond the t = 1 seed identity",
+    "the non-simply-laced analogue of B.8"
+   ],
+   "data_folder": "data/proofs",
+   "code_files": [
+    "code/proofs/b0_stable_limit.py",
+    "code/proofs/b3_baileyform.py",
+    "code/proofs/b3_seed_t1.py",
+    "code/proofs/b5_unique.py",
+    "code/proofs/b6_star.py",
+    "code/proofs/b7_rec237.py",
+    "code/proofs/b8_sphere.py",
+    "code/proofs/b8_twisted.py",
+    "code/proofs/classical_identities.py",
+    "code/proofs/common.py",
+    "code/proofs/kernel_series.py",
+    "code/proofs/qseries.py",
+    "code/proofs/verify_proofs.py"
+   ],
+   "size_bytes": 221768
+  }
+ },
+ "not_covered": {
+  "operators": [
+   "the Neumann-block recursion of L(p,1) (details F.2.3(5)) and the lens-space t-difference equations of further 2.8.3: they need the Neumann-block engine, not the closed forms used here",
+   "periodicity certificates of the census (a different dataset)"
+  ],
+  "proofs": [
+   "a proof of eq:star (paper 3.29) for all k; the data check it for k <= 60",
+   "B.3.3 for torus knots outside T(2,3), T(2,5), T(3,4), T(2,7), T(3,5) and k > 6",
+   "the generic-t form of Conjecture conj:minus beyond the t = 1 seed identity",
+   "the non-simply-laced analogue of B.8"
+  ]
+ },
+ "total_size_bytes": 2886616,
+ "verification": {
+  "entry_point": "code/verify.py",
+  "selftest": "python3 code/verify.py --selftest",
+  "quick": "python3 code/verify.py --quick  (every dataset, about 10 minutes)",
+  "full": "python3 code/verify.py --full  (every dataset; see the per-dataset runtimes)",
+  "manifest": "data/MANIFEST.json (SHA-256 and size of every published file)"
+ },
+ "about_size": "per-dataset sizes include their data files and the scripts listed in code_files (the certificates share the operators scripts); the total is the sum over datasets and excludes this index, the README of data/ and MANIFEST.json, which add about 62 kB"
+}

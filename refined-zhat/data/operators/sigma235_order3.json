@@ -1,0 +1,145 @@
+{
+ "dataset": "operators",
+ "kind": "q-difference equation in t",
+ "manifold": {
+  "name": "Sigma(2,3,5)",
+  "seifert": [
+   -2,
+   [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     5,
+     4
+    ]
+   ]
+  ],
+  "h1_order": 1,
+  "h1_invariants": [],
+  "convention": "normalised: 0 <= b_i < a_i; |H1| = |e0 a1a2a3 + sum_i b_i a_j a_k|"
+ },
+ "series": {
+  "expression": "S(q,t) = sum_{m>=0} (-1)^m q^(m(3m-1)/2) t^(-m) (q*t;q)_m / (q;q)_{2m}",
+  "t_degrees": "nonpositive",
+  "source": "paper eq. (5.19)"
+ },
+ "operator": {
+  "form": "sum_{j=0}^{3} b_j(q,t) S(q, q^j t) = 0",
+  "order": 3,
+  "shift": "sigma: t -> q t",
+  "max_t_degree": 3,
+  "max_q_degree": 7,
+  "min_q_degree": 0,
+  "normalisation": "as printed: integers, carries explicit powers of t",
+  "coefficients": [
+   {
+    "j": 0,
+    "t": 0,
+    "q0": 0,
+    "c": [
+     1
+    ]
+   },
+   {
+    "j": 0,
+    "t": 1,
+    "q0": 1,
+    "c": [
+     1
+    ]
+   },
+   {
+    "j": 0,
+    "t": 2,
+    "q0": 3,
+    "c": [
+     -1
+    ]
+   },
+   {
+    "j": 0,
+    "t": 3,
+    "q0": 4,
+    "c": [
+     -1
+    ]
+   },
+   {
+    "j": 1,
+    "t": 1,
+    "q0": 1,
+    "c": [
+     -1,
+     -1
+    ]
+   },
+   {
+    "j": 1,
+    "t": 3,
+    "q0": 4,
+    "c": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "j": 2,
+    "t": 2,
+    "q0": 3,
+    "c": [
+     1,
+     1,
+     1
+    ]
+   },
+   {
+    "j": 2,
+    "t": 3,
+    "q0": 5,
+    "c": [
+     -1,
+     -1,
+     -1
+    ]
+   },
+   {
+    "j": 3,
+    "t": 1,
+    "q0": 2,
+    "c": [
+     1
+    ]
+   },
+   {
+    "j": 3,
+    "t": 2,
+    "q0": 4,
+    "c": [
+     -1,
+     -1
+    ]
+   },
+   {
+    "j": 3,
+    "t": 3,
+    "q0": 7,
+    "c": [
+     1
+    ]
+   }
+  ],
+  "source": "paper eq. (5.29)"
+ },
+ "classical_limit": "classical_limits.json",
+ "supports": [
+  "further 3.3",
+  "paper eq. (5.29)"
+ ]
+}

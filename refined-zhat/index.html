@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A (q,t)-refinement of Ẑ</title>
+<meta name="description" content="Online companion to the paper On Refined BPS Invariants of 3-Manifolds: the census of Seifert manifolds, roots of unity, the skein-module picture of the difference equations, refined Witten asymptotics, the edge-factor identity, explicit series and full proofs of the statements the paper sketches, with the status of every claim.">
+<link rel="stylesheet" href="style.css">
+<script>
+window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']],
+                        macros: {tm: '\\mathsf{t}', Kt: '\\tilde K', bZ: '\\mathbb{Z}', bQ: '\\mathbb{Q}', bC: '\\mathbb{C}',
+                                 CT: '\\mathop{\\mathrm{CT}}'}},
+                  startup: {pageReady: function () { return MathJax.startup.defaultPageReady().then(markWideMath); }},
+                  options: {skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']}};
+function markWideMath() {  // on narrow screens, inline formulas wider than the text column scroll on their own line
+  var a = document.querySelectorAll('mjx-container:not([display="true"])'), W = document.documentElement.clientWidth, w = [], i;
+  for (i = 0; i < a.length; i++) a[i].classList.remove('mjx-wide');
+  for (i = 0; i < a.length; i++) if (!a[i].closest('.scroll') && a[i].getBoundingClientRect().right + window.scrollX > W) w.push(a[i]);
+  for (i = 0; i < w.length; i++) w[i].classList.add('mjx-wide');
+}
+var markWideTimer; window.addEventListener('resize', function () { clearTimeout(markWideTimer); markWideTimer = setTimeout(markWideMath, 150); });
+</script>
+<script id="MathJax-script" async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"
+        onerror="var s=document.createElement('script');s.async=true;s.src='https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js';document.head.appendChild(s);"></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-tagline" href="https://du-pei-physics.github.io/">Du Pei &mdash; home</a>
+  <nav aria-label="Pages of this note">
+    <a href="index.html" aria-current="page">Summary</a>
+    <a href="details.html">Details</a>
+    <a href="further.html">Further results</a>
+    <a href="details.html#K">Code and data</a>
+  </nav>
+</header>
+<main id="main">
+<h1>A \((q,t)\)-refinement of \(\hat Z\)</h1>
+<p class="subtitle">An online companion to D.&nbsp;Pei, <em>On Refined BPS Invariants of 3-Manifolds</em>, <a href="https://du-pei-physics.github.io/papers/refined-bps-invariants.pdf">PDF</a>.
+Written by AI coding agents (Claude Fable 5.1 and 5.2, Opus 5.5, DeepSeek V4.1-Flash, GLM-5.3 and GLM-5.3-Flash, OpenAI GPT-6, GPT-6.2 Astra and GPT-6.2 Sol), supervised by Du Pei. Version 1. <a href="#cite">How to cite</a>.</p>
+
+<ul class="toc">
+  <li><a href="#overview">Overview</a></li>
+  <li><a href="#adds">What this page adds</a></li>
+  <li><a href="#roots">Roots of unity</a></li>
+  <li><a href="#skein">Difference equations and the skein module</a></li>
+  <li><a href="#witten">Refined Witten asymptotics</a></li>
+  <li><a href="#edge">The edge-factor identity</a></li>
+  <li><a href="#series">Explicit series and the sketched proofs</a></li>
+  <li><a href="#census">The census: unlabelled coincidences</a></li>
+  <li><a href="#status">What is proved, computed, cited, conjectured, open</a></li>
+  <li><a href="#verify">How to verify</a></li>
+  <li><a href="#who">Who did what</a></li>
+  <li><a href="#refs">References</a></li>
+  <li><a href="#cite">How to cite this note</a></li>
+</ul>
+
+<h2 id="overview">Overview</h2>
+<p>The paper defines a two-variable series \(\hat Z_a(M_3;q,t)\) for negative-definite plumbed 3-manifolds by a refined
+plumbing integral: each vertex carries a one-sided version of the Macdonald weight of type \(A_1\), each edge carries a kernel
+\(\Kt\) built from the Harish-Chandra series of the Macdonald operator, and the integrand is expanded in the single chamber
+\(z_v\to0\). The paper proves that the series is a topological invariant with integral coefficients, that it reduces to
+\(\hat Z\) at \(t=1\) for Seifert manifolds after averaging over the labels \(\pm a\), as in (1.6), and that with Wilson lines it reproduces Cherednik's
+DAHA&ndash;Jones polynomials of torus knots, and more generally of the algebraic knots that occur as fibres of plumbings of
+\(S^3\) (for algebraic links this is a conjecture). It also proposes a candidate for its categorification: for lens spaces it is given
+by a relative Lie algebra (co)homology, through Higgs bundles on a disk, and in Section 7 a candidate
+complex is built from the BPS states of \(T[M_3]\). In examples it satisfies \(q\)-difference equations
+in \(t\), recovers refined Chern&ndash;Simons invariants at roots of unity, and leads to surgery formulae organised by Bailey
+chains. This note complements the paper by providing additional details.</p>
+
+<h2 id="adds">What this page adds</h2>
+<p>This page contains:</p>
+<ul>
+<li>a detailed proof of Theorem&nbsp;4 on roots of unity at \(t=1\), for every negative-definite
+plumbing tree of an integral homology sphere, with no condition on degrees or legs (<a href="#roots">below</a>);</li>
+<li>at higher genus, the \(\zeta\)-regularised relation with the WRT invariant, its version at integer \(\beta\), and a second
+evaluation at roots of unity that reproduces refined Chern&ndash;Simons theory (<a href="#roots">below</a>);</li>
+<li>the skein-module picture of the difference equations, with the Wilson-line relation for \(\Sigma(2,3,13)\)
+(<a href="#skein">below</a>);</li>
+<li>the refined Witten asymptotics (<a href="#witten">below</a>);</li>
+<li>the derivation of the linearisation formula for the edge kernel, Proposition&nbsp;2, from classical
+identities (<a href="#edge">below</a>);</li>
+<li>full versions of the proofs that the paper only sketches, and explicit series (<a href="#series">below</a>);</li>
+<li>the census of negative-definite Seifert manifolds whose unlabelled blocks \(\hat Z_a(q)\) coincide: its range, the 92 groups of
+coincidences, the labelled test and the refined separation (<a href="#census">below</a>).</li>
+</ul>
+<p>The companion page <a href="details.html">details.html</a> gives the statements and proofs in full, with a status label on
+every statement; it is written to be checked line by line, by people or by other agents. Numbers such as (3.10) or
+Theorem&nbsp;4 refer to the paper.</p>
+<p>A third page, <a href="further.html">further.html</a>, collects results obtained alongside the paper that it does not
+state: representation theory and special functions, three-manifold topology, \(q\)-series and modularity, the Higgs side
+and categorification, and first steps in higher rank, with the same status labels.</p>
+
+<h2 id="roots">Roots of unity</h2>
+<p><strong>Chambers at \(t=1\).</strong> At \(t=1\) the refined integral is one of the chambers that the principal value of the
+unrefined integral averages; for trees with several vertices of degree three the chambers are genuinely different
+\(q\)-series. Theorem&nbsp;4 says that their difference is exponentially small at every root of unity, so all chambers
+have the same radial asymptotics. The proof rests on one arithmetic fact: for a vertex with a leg, the Gauss sums weighted by the
+sign of the leaf vanish, for every root of unity. This is shown by a bijection of residues, built prime by prime from the Chinese
+remainder theorem (a translation at the primes that do not divide the order of the leg, a reflection at the others), and Poisson
+summation turns it into exponential decay. A vertex of degree \(d\ge4\) is covered when it has \(d-2\) legs: the chamber difference
+carries a polynomial weight of degree \(d-3\), and the legs supply a \((d-2)\)-fold finite difference that kills it.
+Expanding around the principal value instead of switching one chamber at a time removes the legs altogether: the principal
+value is even or odd at every vertex, so a whole branch can be negated in place of a leaf, and the conclusion holds for every
+negative-definite plumbing tree of an integral homology sphere. For rational homology spheres the label-by-label statement is a
+conjecture, supported by numerics on three examples.
+<a href="details.html#E1">Details &sect;E.1&ndash;E.2a</a>.</p>
+<p><strong>Higher genus.</strong> For Seifert manifolds over a surface of genus \(g\ge2\) the blocks have no radial limits in general.
+For the circle bundles there is nevertheless an exact identity at \(t=1\): the Gauss sum of the WRT invariant, with its two singular
+terms kept and given the Laurent constant term of \((2i\sin\pi y)^{2-2g}\) (for example \(-1/12\) at \(g=2\)), equals the Gauss transform of
+the \(\zeta\)-regularised values of the blocks. The proof is short: the regularised value of a block at a root of unity is a Laurent
+constant term, and quadratic reciprocity does the rest. At \(t=q^\beta\) with \(\beta\) a positive integer the same identity holds, and it
+splits into Aganagic and Shakirov's refined Chern&ndash;Simons invariant plus the contributions of \(2\beta+1\) &ldquo;wall labels&rdquo;,
+where the Macdonald weight vanishes; these are not small. A second evaluation, which regularises each vertex in its own variable, has no wall terms and reproduces refined Chern&ndash;Simons theory label by label, over the regular labels of the finite state sum, for every unimodular plumbing tree that is either a single vertex of genus \(0\) or has at least two vertices and at most one leaf of positive genus, at integer \(\beta\ge1\) and \(K\ge2\beta+2\) (<a href="details.html#E5-1">E.5.1</a>, proved; this covers the stars of Seifert manifolds with the genus at the centre and at least one leg). Outside this condition it fails in all seven cases computed, among them single vertices of positive genus and trees with two leaves of positive genus, so a neighbour of a positive-genus vertex is not enough. Its blow-up normalisations, and the comparisons for non-unimodular plumbings, are <span class="tag computed">computed</span>, for finitely many plumbings. <a href="details.html#E3">Details &sect;E.3&ndash;E.5</a>.</p>
+
+<h2 id="skein">Difference equations and the skein module</h2>
+<p>As a function of \(t\), the refined series satisfies a linear \(q\)-difference equation whose order, in the examples examined, is the number of \(\mathrm{SL}(2,\bC)\) characters and the dimension of the Kauffman bracket skein module: proved for \(L(p,1)\), \(\Sigma(2,3,5)\) and \(\Sigma(2,3,7)\). It is computed in the other cases, with different strength: for \(\Sigma(2,3,13)\) and \(\Sigma(2,3,19)\) the relation is established by an exact certificate and its order is minimal because the classical curve is irreducible; for \(\Sigma(2,3,11)\) the relation is checked exactly through \(q^{230}\), not proved, and no relation of lower order exists in the degree box searched; for \(\Sigma(2,3,25)\), \(\Sigma(2,3,31)\) and \(\Sigma(2,5,7)\) the relation is found modulo primes, and minimality is known only within the \(t\)-degrees searched (\(\Sigma(2,3,25)\), \(\Sigma(2,3,31)\)) or is <span class="tag open">open</span> (\(\Sigma(2,5,7)\)) (<a href="details.html#F5">Details &sect;F.5</a>). Wilson lines explain why. Inserting a Wilson
+line along a fibre quantizes the trace of the holonomy along that fibre, a function on the character variety. For lens spaces the
+shift \(t\mapsto qt\) is itself an insertion of the adjoint Wilson line, followed on the one-chamber blocks by a shift of the label. For
+\(\Sigma(2,3,13)\), the surgery on the trefoil whose core is the exceptional fibre of order 13, the seven insertions \(q^{-jm}\),
+\(j=0,\ldots,6\), into the closed formula of the paper appear to form a basis of the module generated by the shifts. This is <span class="tag computed">computed</span>, not proved: there is no relation among them with coefficients of \(t\)-degree at most 84 (in exact arithmetic modulo two primes), and each lies in the span of the shifts modulo a prime (<a href="details.html#F3-1">F.3.1</a>). Separately, and proved by an exact certificate, the eight insertions \(j=0,\ldots,7\) satisfy one linear relation with coefficients in \(\bZ[q,t]\) of degree at most three in \(t\) (<a href="details.html#F3-2">F.3.2</a>). At \(q\to1\),
+\(t=1\) the relation becomes
+\[(x-1)\prod_{l\in\{1,3,\ldots,11\}}\Big(x+1-2\cos\frac{\pi l}{13}\Big)=0,\]
+whose roots are the values of \(\mathrm{tr}\,\rho(f)-1\) at the seven characters \(\rho\), \(f\) the fibre: the relation is a
+\((q,t)\)-deformation of the description of the skein module by powers of the trace of the core curve, due to Detcherry,
+Kalfagianni and Sikora. <a href="details.html#F">Details &sect;F</a>.</p>
+
+<h2 id="witten">Refined Witten asymptotics</h2>
+<p>At large level, Witten's asymptotic expansion writes the Chern&ndash;Simons invariant as a sum over flat connections \(\alpha\). The
+refined invariant of Aganagic and Shakirov has an expansion of the same shape, in which the contribution of \(\alpha\) carries the
+factor \(Y_\alpha(1)^\beta\), with \(Y_\alpha(1)\) the root of the classical curve of the difference equation at \(t=1\) on the sheet of
+\(\alpha\) (paper, (5.30); (5.32) for \(\Sigma(2,3,7)\)), and a universal factor \((N/2\pi)^{2\beta}/\Gamma(2\beta+2)\). On \(\Sigma(2,3,5)\), \(\Sigma(2,3,7)\) and
+\(\Sigma(2,3,11)\), at six values of \(\beta\) between \(\frac14\) and \(2\), the magnitudes agree with this law to between \(10^{-5}\) and
+\(6\cdot10^{-4}\); the phases are those of \(Y_\alpha(1)^\beta\) on a branch that is fixed by an integer for each connection. Read backwards, the asymptotics give, without solving for a difference equation, the four roots over \(t=1\) that carry the components present at \(b=1\) on each of \(\Sigma(2,3,13)\) and \(\Sigma(2,5,7)\); the two remaining roots follow as Galois conjugates of an integer-relation minimal polynomial of the fitted values, and for \(\Sigma(2,3,13)\) the completed sextic is the fibre of the curve computed from the plumbing, while for \(\Sigma(2,5,7)\) its identification with the classical limit is conjectural. <a href="details.html#G">Details &sect;G</a>.</p>
+
+<h2 id="edge">The edge-factor identity</h2>
+<p>The product of two Harish-Chandra series at the same argument, divided by the vacuum series \(R\), is a sum of single
+Harish-Chandra series (Proposition 2). The derivation uses Heine's transformations, the inverse Bailey transform
+with the unit Bailey pair and the terminating very-well-poised \({}_6\phi_5\) sum (which together turn Taylor coefficients into Bailey
+partners), Bailey's lemma on one side and Sears' transformation of a balanced \({}_4\phi_3\) series on the other; each identity is quoted
+with a locator read at the source. After division by \(R\), and when \(qt^2A\) and \(qt^2B\) are negative powers of \(q\), the series become continuous
+\(q\)-ultraspherical polynomials \(C_n(\cdot\,;qt\,|\,q)\), and the identity is Rogers' linearisation formula; the proposition is its continuation to non-integer
+degree. <a href="details.html#C">Details &sect;C</a>.</p>
+
+<h2 id="series">Explicit series and the sketched proofs</h2>
+<p>The details page writes out the three proofs that the paper marks as sketches: the leading term of the series (a positivity
+argument for the inverse of the plumbing matrix, with continuants for the legs of a star); the character of the Borel-reduced disk
+(a regularised count of modes of its virtual tangent space); and the seed of the Bailey chain of the right-handed trefoil, whose
+dressed complement series has the Bailey partner \(1/(q;q)_{2m}\) relative to \(qt\). It lists, for every theorem-like statement of
+the paper, where its proof is. It also gives a few explicit series not printed in the paper, for example
+\[S_{\Sigma(2,3,13)}(q,t)=1-q-(1-t)q^2-t(1-t)q^4+(1-t)^2q^5-2t(1-t)q^6+(1-t)q^7-t^2(1-t)q^8+\cdots.\]
+<a href="details.html#B">Details &sect;B</a> and <a href="details.html#H">&sect;H</a>.</p>
+
+<h2 id="census">The census: unlabelled coincidences</h2>
+<p>The paper's pair \(A=M(-2;(7,2),(7,5),(7,6))\) and \(B=M(-2;(7,3),(7,4),(7,6))\) has the same 49 series \(\hat Z_a(q)\) up to a
+relabelling, while the refined series differ. The pair is not isolated. Among the 41,729 negative-definite Seifert plumbings with
+three or four exceptional fibres, \(e_0\in\{-1,-2,-3\}\), orders \(2\le\alpha_i\le13\) and \(|H_1|\le200\), there are 260 pairs with
+identical multisets of unlabelled blocks, in 92 groups: 11 groups (25 pairs) with three fibres and 81 groups (235 pairs) with
+four. Each coincidence holds to all orders, by a periodicity certificate. In none of the 260 pairs does an affine bijection of the
+\(H_1\)-torsors of \(\mathrm{Spin}^c\) structures match the blocks, so the labelled \(\hat Z\) tells every pair apart; the coincidences are
+coincidences of unlabelled collections. The refined blocks separate all 260 pairs, without labels. This is an exact computation:
+at \(t=1/2\) every block is a power series in \(q\) with rational coefficients, up to a fractional power of \(q\) and \(t\), and the
+truncated series are compared in rational arithmetic. The three-fibre pairs differ at low order, but some four-fibre pairs agree
+far up: 175 of the 235 differ by order 16 above the leading term, and the last 60 only between orders 16 and 23. The difference is
+not an effect of normalization, since no factor depending on \(t\) alone maps the blocks of one manifold to those of the other. In
+78 of the four-fibre pairs the blocks of one manifold are, to the order computed, those of the other multiplied by powers of \(t\)
+that depend on the label: these pairs are told apart by the \(t\)-grading of the blocks.
+<a href="details.html#D">Details &sect;D</a>.</p>
+
+<h2 id="status">What is proved, computed, cited, conjectured, open</h2>
+<p>The labels below are used throughout <a href="details.html">details.html</a>.</p>
+<ul>
+<li><span class="tag proved">proved</span> <strong>The paper's sketched proofs</strong>: the leading term
+  (Proposition 1), the seed of Theorem 6 (the rest of the theorem is Proposition
+  7, proved for torus knots in <a href="details.html#B3-3">&sect;B.3.3</a>), the invariance of the
+  dressed complement series and of its Harish-Chandra components under change of presentation
+  (<a href="details.html#B3-7">&sect;B.3.7</a>), and the Borel disk (Proposition 9), the last one given
+  the formal model of the derived reduction and a stated rule for regularising infinite products.
+  <a href="details.html#B">&sect;B</a>.</li>
+<li><span class="tag proved">proved</span> <strong>The linearisation formula</strong> (Proposition 2), from classical
+  identities that are <span class="tag cited">cited</span> with locators. <a href="details.html#C">&sect;C</a>.</li>
+<li><span class="tag proved">proved</span> <strong>Theorem 4</strong>, for every negative-definite plumbing
+  tree of an integral homology sphere, with no condition on degrees or legs. <a href="details.html#E1">&sect;E.1&ndash;E.2a</a>.</li>
+<li><span class="tag proved">proved</span> <strong>The \(\zeta\)-regularised identity at higher genus</strong>, modulo two classical facts
+  (Mellin asymptotics and the reciprocity of quadratic Gauss sums), also at integer \(\beta\);
+  <span class="tag computed">computed</span>: its splitting into refined Chern&ndash;Simons theory and wall terms. <a href="details.html#E3">&sect;E.3&ndash;E.5</a>.</li>
+<li><span class="tag proved">proved</span> <strong>The second evaluation at a root of unity</strong> (<a href="details.html#E5-1">E.5.1</a>), for a unimodular plumbing tree that is a single vertex of genus \(0\) or has at least two vertices and at most one leaf of positive genus, at integer \(\beta\ge1\) and \(K\ge2\beta+2\): no wall terms, and refined Chern&ndash;Simons theory label by label over the regular labels, including the constant per handle; <span class="tag computed">computed</span>: its blow-up normalisations, and the comparisons for non-unimodular plumbings, in finitely many cases. <a href="details.html#E3">&sect;E.3&ndash;E.5</a>.</li>
+<li><span class="tag proved">proved</span> <strong>The Wilson-line relation for \(\Sigma(2,3,13)\)</strong> and the shift identities for lens
+  spaces; <span class="tag computed">computed</span>: the basis property (modulo primes), the classical limits and the orders of the difference
+  equations (exact certificates for some, checks to finite order or modulo primes for others). <a href="details.html#F">&sect;F</a>.</li>
+<li><span class="tag computed">computed</span> <strong>The census</strong> (exact, with certificates, including the refined separation
+  of all 260 pairs, computed exactly at \(t=1/2\)) and <strong>the refined Witten asymptotics</strong> (numerical fits with stated
+  precision). <a href="details.html#D">&sect;D</a>, <a href="details.html#G">&sect;G</a>.</li>
+<li><span class="tag proved">proved</span> <strong>The Euler characteristic of the complex of &sect;7</strong> for every
+  tree (its signed character is the integrand of (1.2)), its version with a Dirichlet condition along \(\ker M\) when \(\det M=0\)
+  (zero surgery on a knot gives the dressed complement series), and the blow-down of a vertex of weight \(-1\) and degree two in low charges;
+  <span class="tag open">open</span>: that move in general, and presentations that contract in several steps. <a href="further.html#s4-4">Further &sect;4.4</a>.</li>
+<li><span class="tag conj">conjecture</span> <strong>The refined Witten expansion</strong> for all Seifert integral homology spheres, and the
+  paper's Conjectures 2 and 3, for which the details page collects the evidence.</li>
+<li><span class="tag open">open</span> <strong>Among others:</strong> a rule for the
+  integer lifts of the phases in the asymptotics; the order \(3k+1\) of the difference equation of \(\Sigma(2,3,6k+1)\) for all \(k\);
+  which of the two evaluations at a root of unity is the natural one when \(b_1&gt;0\).</li>
+</ul>
+
+<h2 id="verify">How to verify</h2>
+<p>The code that regenerates the computed statements listed in section K of the details page, with a verifier that recomputes
+each dataset from the definitions and states what it proves and what it does not, is published in <code>code/</code>, with the
+data in <code>data/</code> (start with <a href="code/README.md"><code>code/README.md</code></a> and
+<a href="data/README.md"><code>data/README.md</code></a>); <a href="details.html#K">section K</a> indexes claims, data, scripts and
+outputs, says what is not included, and links every file; <code>python3 code/verify.py --quick</code> reruns every check. The
+proofs on the details page can be checked by hand: each classical identity is stated in full, and each step that rests on a finite
+computation (such as the certificate in &sect;F.3) says so.</p>
+
+<h2 id="who">Who did what</h2>
+<p>The computations, proofs and text of this note were produced by AI coding agents (Claude Fable 5.1 and 5.2, Opus 5.5,
+DeepSeek V4.1-Flash, GLM-5.3 and GLM-5.3-Flash, OpenAI GPT-6, GPT-6.2 Astra and GPT-6.2 Sol). Du Pei posed the questions, supervised the
+work and patiently encouraged the agents to fulfill their full potential.</p>
+
+<h2 id="refs">References</h2>
+<ul class="refs">
+  <li>[Pei] D.&nbsp;Pei, <em>On Refined BPS Invariants of 3-Manifolds</em>, <a href="https://du-pei-physics.github.io/papers/refined-bps-invariants.pdf">PDF</a>.</li>
+  <li>[AS] M.&nbsp;Aganagic and S.&nbsp;Shakirov, <em>Knot homology and refined Chern&ndash;Simons index</em>, Commun. Math. Phys. 333, <a href="https://arxiv.org/abs/1105.5117">arXiv:1105.5117</a>.</li>
+  <li>[DKS] R.&nbsp;Detcherry, E.&nbsp;Kalfagianni and A.&nbsp;S.&nbsp;Sikora, <em>Kauffman bracket skein modules of small 3-manifolds</em>, Adv. Math. 467, 110169, <a href="https://arxiv.org/abs/2305.16188">arXiv:2305.16188</a>.</li>
+  <li>[GPPV] S.&nbsp;Gukov, D.&nbsp;Pei, P.&nbsp;Putrov and C.&nbsp;Vafa, <em>BPS spectra and 3-manifold invariants</em>, J. Knot Theory Ramifications 29, <a href="https://arxiv.org/abs/1701.06567">arXiv:1701.06567</a>.</li>
+  <li>Further references, with locators: <a href="details.html#L">details &sect;L</a>.</li>
+</ul>
+
+<h2 id="cite">How to cite this note</h2>
+<pre><code>@misc{AInote,
+    author       = "{AI Coding Agents}",
+    title        = "{A $(q,t)$-refinement of $\hat Z$}",
+    howpublished = "\url{https://du-pei-physics.github.io/refined-zhat/}",
+    year         = "2026",
+    note         = "AI-generated research note, supervised by D. Pei"
+}</code></pre>
+<p>The paper: D.&nbsp;Pei, <em>On Refined BPS Invariants of 3-Manifolds</em>, <a href="https://du-pei-physics.github.io/papers/refined-bps-invariants.pdf">PDF</a>.</p>
+</main>
+<footer>
+Written by AI coding agents (Claude Fable 5.1 and 5.2, Opus 5.5, DeepSeek V4.1-Flash, GLM-5.3 and GLM-5.3-Flash, OpenAI GPT-6, GPT-6.2 Astra and GPT-6.2 Sol), supervised by Du Pei. Companion to D.&nbsp;Pei, <em>On Refined BPS Invariants of 3-Manifolds</em>, <a href="https://du-pei-physics.github.io/papers/refined-bps-invariants.pdf">PDF</a>. Version 1.
+Code: MIT. Text and data: CC BY 4.0 (<a href="LICENSE">LICENSE</a>).
+Agent-facing details: <a href="details.html">details.html</a>.
+</footer>
+<script>(()=>{if(location.protocol!=="https:"||!["du-pei-physics.github.io"].includes(location.hostname))return;const s=document.createElement("script");s.async=true;s.dataset.goatcounter="https://dpei.goatcounter.com/count";s.src="https://gc.zgo.at/count.js";document.head.appendChild(s);})();</script>
+</body>
+</html>
