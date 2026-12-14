@@ -1648,7 +1648,7 @@ directly.</p>
 
 <div class="note"><p><strong>Status.</strong> For \(\Sigma(2,3,5)\) and \(\Sigma(2,3,7)\) the curves follow from the paper's
 equations ((5.29) and Theorem 7). For \(\Sigma(2,3,11)\) the curve comes from a \(t\)-difference equation
-found from the series and checked to high order, not proved. For \(\Sigma(2,3,19)\) the curve is the \(t=1\) fibre of the classical limit of an order-10 \(t\)-difference equation found from the series and checked to high order, not proved. For \(\Sigma(2,3,13)\) and \(\Sigma(2,5,7)\) no difference equation
+found from the series and checked to high order, not proved. For \(\Sigma(2,3,19)\) the curve is the \(t=1\) fibre of the classical limit of an order-10 \(t\)-difference equation. That equation exists and is <span class="tag proved">proved</span> by an exact certificate (74 identities over \(\bZ\) and the initial values evaluated exactly; Details F.5), and its order is minimal because its classical curve is irreducible; this certificate is not in the code bundle.
 For \(\Sigma(2,3,13)\) a \(t\)-difference equation of order \(7\) exists and is <span class="tag proved">proved</span>, and its classical limit is the curve of 3.3.1 up to the explicit factor \(c(t)\) of 3.3.4(a); for \(\Sigma(2,5,7)\) no difference equation is proved &mdash; one of order \(7\) was found and checked modulo two primes through \(t\)-degree \(140\) (3.3.4(a)) &mdash; and its curve is the minimal polynomial of a single branch (3.3.3), computed numerically from the series. The comparison with the character variety (3.3.2) is
 <span class="tag computed">computed</span> on these five spheres and a <span class="tag conj">conjecture</span> in general.</p></div>
 
@@ -2056,7 +2056,7 @@ Fermions have odd degree \(r\), and the signed character is \(\sum(-1)^r\,\mathr
 I_\Gamma(w)=\prod_v(1-w_v)\,R(w_v)^{1-d_v}\prod_{(u,v)}\Kt(w_u,w_v),\]
 with \(\Kt\) the edge kernel (1.5). The integrand of (1.2) without the theta function is \(\prod_vz_v^{\tilde d_v}\,I_\Gamma(w)\).
 So the identity says, coefficient by coefficient, that the signed character of \(\mathcal C\) in the charge \(m\) is the coefficient \(I_m(q,t)\)
-of \(w^m\), divided by \((qt;q)_\infty\). As \(d\) preserves \(m\), the weights and the parity of \(r\), the same holds for the homology
+of \(w^m\), divided by \((qt;q)_\infty\). As \(d\) preserves \(m\) and the weights and raises \(r\) by one, the same holds for the homology
 wherever the graded pieces are finite dimensional. For negative-definite \(M\) this gives (7.4).</p>
 <div><em>Proof.</em> (1) <em>Factorization.</em> The relations (7.2) involve the generators of one edge only, so as a graded vector
 space \(\mathcal C\) is a tensor product of the following pieces:
@@ -2073,12 +2073,24 @@ Proof outline.
 <ul>
 <li>For the weight that is \(+1,0,-1\) on \(A,\eta,B\) at \(u\) and \(-1,0,+1\) at \(v\), the leading terms of the four relations are the
 products \(A_u\eta_v\), \(\eta_u\eta_v\), \(A_uB_v\), \(\eta_uB_v\).</li>
-<li>The quotient by all modes of these products has the same dimension in every sector (flatness). In it the towers \(B_u\) and \(A_v\) are free,
-and the vanishing of the products of the series at \(u\) with those at \(v\) gives the factor \(q^{mn}\) in a sector with \(m\) generators
-\(A_u,\eta_u\) and \(n\) generators \(\eta_v,B_v\).</li>
-<li>Flatness, and the identification of the dual of each sector with the \(\mathrm{GL}_n\)-equivariant cohomology of
-\(\mathrm{Gr}(n_u,n)\times\mathrm{Fl}(N_A,N_A+N_\eta;n)\), follow from the rank-one parametrisation \(T_w(s)=c_w(s)\rho_T(s)\) (\(T=A,\eta,B\)),
-which is injective on \(\mathcal E\). For the even variables this injectivity is in [<a href="#refs">LS</a>, Theorem&nbsp;4.2, p.&nbsp;14].</li>
+<li><em>Upper bound.</em> These products generate an ideal contained in the initial ideal of the relations, so in every sector the quotient
+by all their modes is at least as large as \(\mathcal E\). Fix a table of counts \(c_{wT}\) of generators of type \(T\) at the end \(w\). The dual of
+that sector of the quotient consists of polynomials in slot variables \(x_i\) (end \(u\)) and \(z_j\) (end \(v\)), symmetric in the even slots and
+antisymmetric in the odd slots of each type, divisible by \(x_i-z_j\) for every forbidden pair; these factors are pairwise coprime. With
+\(\delta=N_B+N_\eta(N_\eta+1)/2\) from the odd Vandermondes and the starting modes, its series is
+\(q^{\delta+I}/\prod_{w,T}(q;q)_{c_{wT}}\), where \(I=c_{uA}(c_{v\eta}+c_{vB})+c_{u\eta}c_{vB}\). A word in \(u,v\) with \(n_u\) and \(n_v\) letters,
+cut into consecutive blocks of lengths \(N_A,N_\eta,N_B\), has \(I\) inversions between blocks, so the sum over tables is \(q^\delta\) times
+\((q;q)_n/((q;q)_{n_u}(q;q)_{n_v}(q;q)_{N_A}(q;q)_{N_\eta}(q;q)_{N_B})\), the series displayed above.</li>
+<li><em>Lower bound.</em> The rank-one parametrisation \(T_w(s)=c_w(s)\rho_T(s)\) (\(T=A,\eta,B\); \(c_w\) even, \(\rho_\eta\) odd) annihilates the
+relations, because the \(c_w\) are even and the square of an odd series vanishes. Its transpose sends a polynomial on the slots that is
+symmetric within each end and within each type, multiplied by the variables of the slots of types \(\eta\) and \(B\) and by the Vandermonde
+of the \(\eta\)-slots, to an element of the dual of \(\mathcal E\). These elements are linearly independent: over the field of rational functions
+in the slot variables, evaluation at all assignments of ends and types to the slots is injective, because the elementary symmetric functions
+of each block separate the assignments. So the dual of \(\mathcal E\) has at least the displayed series. For the even variables alone, this
+injectivity is [<a href="#refs">LS</a>, Theorem&nbsp;4.2, p.&nbsp;14].</li>
+<li>The two bounds agree. This gives the character, the equality of the two initial ideals in every sector, and the faithfulness of the
+parametrisation. The dual of each sector is also the \(\mathrm{GL}_n\)-equivariant cohomology of
+\(\mathrm{Gr}(n_u,n)\times\mathrm{Fl}(N_A,N_A+N_\eta;n)\), which is how the character was first found.</li>
 </ul>
 Summing over the types with the \(q\)-binomial theorem, twice, gives
 \[W(x,y)=\frac{1}{(qtx;q)_\infty(y/t;q)_\infty}\sum_{m,n\ge0}q^{mn}\,\frac{(qt;q)_m\,(1/t;q)_n}{(q;q)_m\,(q;q)_n}\Big(\frac xt\Big)^m(qty)^n,\]
@@ -2098,7 +2110,8 @@ which is the shift of &sect;7.1 up to a constant. With (3.3) the constant combin
 
 <div class="stmt" id="s4-4-2"><span class="label">4.4.2 (Degenerate linking matrix: Dirichlet along \(\ker M\)).</span>
 Let \(\det M=0\), so \(b_1(M_3)>0\). The Chern&ndash;Simons level vanishes on the subtorus \(T_K\cong\mathrm U(1)^{b_1}\) of \(\mathrm U(1)^s\) along
-\(\ker M\). Its holonomies are the abelian flat connections on \(M_3\).
+\(\ker M\). Its holonomies form the identity component of the space \(\mathrm{Hom}(H_1(M_3),\mathrm U(1))\) of abelian flat connections; the
+other components differ from it by torsion characters.
 <ul>
 <li><em>Anomalies.</em> <span class="tag proved">proved</span> (from Table 1). Along \(\ker M\) the gauge anomaly vanishes, and so do the mixed
 anomalies with the rest of \(\mathrm U(1)^s\). The boundary chiral bosons have charges in the image of \(M\), so they cannot cancel the
@@ -2106,8 +2119,8 @@ mixed anomaly \((\tilde d,\kappa)\), \(\kappa\in\ker M\), with \(\mathrm U(1)_t\
 Spin\(^c\) structure of the canonical class. It is \(-2\) for \(S^2\times S^1\) and vanishes for Seifert manifolds over Euclidean bases.</li>
 <li><em>The two conditions.</em> A Neumann condition on \(T_K\) integrates over it. At \(t=1\) this is [<a href="#refs">GM</a>, Remark&nbsp;4.4]
 (\(\hat Z_0(S^2\times S^1)=-2\)), but at generic \(t\) it breaks \(\mathrm U(1)_t\) unless \(\tilde d\perp\ker M\). A Dirichlet condition makes \(T_K\) a
-boundary flavour symmetry, for which the anomaly is allowed [<a href="#refs">DGP</a>, &sect;3.4, p.&nbsp;32]. Its fugacity is the holonomy of the
-abelian flat connections, the variable of \(F_K\) [<a href="#refs">CGP</a>, &sect;2.3].</li>
+boundary flavour symmetry, for which the anomaly is allowed [<a href="#refs">DGP</a>, &sect;3.4, p.&nbsp;32]. Its fugacity is the holonomy along
+the connected family of abelian flat connections in each torsion sector, the variable of \(F_K\) [<a href="#refs">CGP</a>, &sect;2.3].</li>
 </ul>
 <span class="tag proved">proved</span> With Dirichlet along \(\ker M\), choose a lattice complement \(H\) of \(\ker_\bZ M\). Then:
 <ul>
@@ -2115,15 +2128,22 @@ abelian flat connections, the variable of \(F_K\) [<a href="#refs">CGP</a>, &sec
 \(H^*\), and \(M\bZ^s\) has finite index in it. Moreover \(M|_H\) is negative definite if and only if \(M\le0\).</li>
 <li>The chiral bosons have level \(M|_H\) and compensate only the charge along \(H\). So \(\mathcal C\) and \(d\) are unchanged, and \(M^{-1}\) in the
 shift becomes \(P_H=\iota_H(M|_H)^{-1}\pi_H\). This is the symmetric generalized inverse of \(M\) with image \(H\): \(MP_HM=M\) and \(P_HMP_H=P_H\).</li>
-<li>The charge \(c=(2m+\tilde d+a,\kappa)\) under \(T_K\) is not compensated. Each class \([m]=a\) has a single \(c\), because \(2M\bZ^s\perp\ker M\), so
-the labels \(a\) now run over all Spin\(^c\) structures.</li>
-<li>For \(M\le0\), each \(\mathcal C_a\) is finite dimensional in each degree. Its Euler characteristic is the \(\zeta^{c(a)}\) coefficient of the Dirichlet
-half index \(G_H(\zeta)\), the constant term in the variables of \(H\) of the integrand at \(z=\zeta^\kappa z_H\) with the theta function of
-\(M|_H\), in the sector without boundary monopoles.</li>
+<li>The charge under \(T_K\) is not compensated, and it must be measured from a fixed offset. Fix a representative \(a_0\in\bZ^s\) of the offset
+of the theta function of \(M|_H\). The charge \(m\) contributes when \(-2m-\tilde d-a_0\), restricted to \(H\), lies in \(2M|_H\bZ^H\), and its
+\(T_K\)-charge is then \(c=(a_0+2m+\tilde d,\kappa)\), for \(\kappa\) in a basis of \(\ker_\bZ M\). Pairing the full label \(a=[-2m-\tilde d]\) of
+(1.3) with \(\ker M\) in the same way gives nothing, since \((2m+\tilde d+a,\kappa)=0\) for every representative of that class. So each
+full label has a single charge \(c(a)=(a_0-a,\kappa)\): the full labels with the same \(a_0\) are the Spin\(^c\) structures with the same torsion
+part, and \(c(a)\) records the rest. For example, for the plumbing \([0]\) of \(S^2\times S^1\) (\(H=0\), \(\kappa=1\)), every \(m\) is its own full label
+and \(c=a_0+2m-2\).</li>
+<li>For \(M\le0\), each \(\mathcal C_a\) is finite dimensional in each degree. Up to a monomial and the factor \(1/(qt;q)_\infty\) of the tower \(C\)
+(as in 4.4.1), its Euler characteristic is the \(\zeta^{c(a)}\) coefficient of the Dirichlet half index \(G_H(\zeta)\): the constant term in the
+variables of \(H\) of the integrand at \(z=\zeta^\kappa z_H\) (one \(\zeta\) for each basis vector \(\kappa\)) with the theta function of \(M|_H\) at
+the offset \(a_0\), in the sector without boundary monopoles.</li>
 </ul>
 <span class="tag proved">proved (sketch)</span> <em>Zero surgery.</em> Let \(\Gamma\) be a negative-definite tree of \(S^3\) in which \(K\) is the fibre over
 \(v\). Add a leaf \(v_0\) of weight \((M_\Gamma^{-1})_{vv}\) at \(v\), which gives \(S^3_0(K)\). Then \(\kappa_{v_0}=1\), and for \(H\) spanned by the old vertices
-the frozen vertex \(v_0\) is the open edge of (5.2). So \(G_H(\zeta)=(x^{1/2}-x^{-1/2})\Phi_K(x)\) up to a monomial, with \(x=\zeta^2\).
+the frozen vertex \(v_0\) is the open edge of (5.2). So \(G_H(\zeta)=(x^{1/2}-x^{-1/2})\Phi_K(x)\) up to a monomial, with \(x=\zeta^2\), and the graded Euler characteristic of the complex is
+this divided by \((qt;q)_\infty\), up to a monomial.
 <span class="tag computed">computed</span>
 <ul>
 <li>For the trefoil, against (5.5) at generic \(t\) (67 coefficients).</li>
@@ -2150,7 +2170,11 @@ edge \((u,w)\) at its two ends.
 <ul>
 <li>Replace the fields of \(v\) and of its two edges by four towers \(c\) (even), \(g\), \(h\) (odd) and \(\tau\) (even), with
 \(dc=A_u\eta_w-\eta_uA_w\), \(dg=\eta_u\eta_w\), \(dh=A_uB_w-B_uA_w\) and \(d\tau=\eta_uB_w-B_u\eta_w\): the four relations (7.2) of the merged
-edge. Impose the linear syzygies, the products and Wronskians of the new towers, and the images under \(d\) of the Wronskians.</li>
+edge. Impose all modes of the following relations. At each end, with \((p,L,r)=(A,\eta,B)\) of that end, the four syzygies
+\(Lc+pg\), \(L\tau-rg\), \(rc+Lh+p\tau\), \(Lg\). The products \(XY\) and the Wronskians \(X\partial Y-\partial X\,Y\) of any two new towers that do not
+vanish identically. The images under \(d\) of the Wronskians of \((c,h)\), \((\tau,h)\), \((\tau,c)\) and \((h,h)\); the images of all the Wronskians
+then lie in the ideal. The Wronskians are needed: with one of them dropped the character changes, and for some of them also the
+homology.</li>
 <li>With \(K=C(s)/s\), the extension \(d\eta=KA\), \(dg=-Kc\), \(d\tau=-Kh\) is compatible.</li>
 <li>Setting the new towers to zero and imposing (7.2) gives a chain map to the blown-down tree.</li>
 </ul>
@@ -2161,7 +2185,8 @@ The first positive homology vanishes for all charges: dually, an interpolation p
 because a complete bipartite graph has no triangle.</li>
 <li>The same holds at charges \((2,2)\), from exactness in resolution degree two.</li>
 </ul>
-<span class="tag computed">computed</span> No homology in resolution degrees \(1\) to \(3\) up to charges \((4,4)\), in finite ranges of the modes.
+<span class="tag computed">computed</span> With these relations and without \(C\), no homology in positive resolution degree for charges up to \((4,4)\)
+and \(q\)-degree up to \(7\).
 <span class="tag open">open</span> Higher charges.
 <em>Several steps.</em> Both statements compare a tree with a blow-up in which only the new vertex is modified. A vertex can become contractible only after
 an earlier contraction, as in \([-3,-2,-1]\to[-3,-1]\to[-2]\). Then the configuration as a whole needs a modified piece.
