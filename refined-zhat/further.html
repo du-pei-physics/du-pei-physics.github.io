@@ -2082,15 +2082,16 @@ antisymmetric in the odd slots of each type, divisible by \(x_i-z_j\) for every 
 cut into consecutive blocks of lengths \(N_A,N_\eta,N_B\), has \(I\) inversions between blocks, so the sum over tables is \(q^\delta\) times
 \((q;q)_n/((q;q)_{n_u}(q;q)_{n_v}(q;q)_{N_A}(q;q)_{N_\eta}(q;q)_{N_B})\), the series displayed above.</li>
 <li><em>Lower bound.</em> The rank-one parametrisation \(T_w(s)=c_w(s)\rho_T(s)\) (\(T=A,\eta,B\); \(c_w\) even, \(\rho_\eta\) odd) annihilates the
-relations, because the \(c_w\) are even and the square of an odd series vanishes. Its transpose sends a polynomial on the slots that is
-symmetric within each end and within each type, multiplied by the variables of the slots of types \(\eta\) and \(B\) and by the Vandermonde
+relations, because the \(c_w\) are even and the square of an odd series vanishes. Its transpose sends a sum of products of a polynomial on the slots
+symmetric within each end and a polynomial symmetric within each type (an element of the tensor product of these two rings over the fully
+symmetric polynomials), multiplied by the variables of the slots of types \(\eta\) and \(B\) and by the Vandermonde
 of the \(\eta\)-slots, to an element of the dual of \(\mathcal E\). These elements are linearly independent: over the field of rational functions
 in the slot variables, evaluation at all assignments of ends and types to the slots is injective, because the elementary symmetric functions
 of each block separate the assignments. So the dual of \(\mathcal E\) has at least the displayed series. For the even variables alone, this
 injectivity is [<a href="#refs">LS</a>, Theorem&nbsp;4.2, p.&nbsp;14].</li>
 <li>The two bounds agree. This gives the character, the equality of the two initial ideals in every sector, and the faithfulness of the
-parametrisation. The dual of each sector is also the \(\mathrm{GL}_n\)-equivariant cohomology of
-\(\mathrm{Gr}(n_u,n)\times\mathrm{Fl}(N_A,N_A+N_\eta;n)\), which is how the character was first found.</li>
+parametrisation. The dual of the sector of mode sum \(d\) is also the \(\mathrm{GL}_n\)-equivariant cohomology
+\(H^{2(d-\delta)}_{\mathrm{GL}_n}\big(\mathrm{Gr}(n_u,n)\times\mathrm{Fl}(N_A,N_A+N_\eta;n)\big)\), which is how the character was first found.</li>
 </ul>
 Summing over the types with the \(q\)-binomial theorem, twice, gives
 \[W(x,y)=\frac{1}{(qtx;q)_\infty(y/t;q)_\infty}\sum_{m,n\ge0}q^{mn}\,\frac{(qt;q)_m\,(1/t;q)_n}{(q;q)_m\,(q;q)_n}\Big(\frac xt\Big)^m(qty)^n,\]
@@ -2153,11 +2154,15 @@ this divided by \((qt;q)_\infty\), up to a monomial.
 </ul>
 <span class="tag open">open</span>
 <ul>
-<li>The result depends on \(H\), except in the neutral sector when \(\tilde d\perp\ker M\): for charges orthogonal to \(\ker M\), the pairing
-\((m,P_Hm')\) does not depend on \(H\).</li>
-<li>The monopole sectors cannot be summed, because the level along \(\ker M\) is zero, so each sector is defined only modulo
-\(1-q^{c-(a,\kappa)}t^{(\kappa,\tilde d)}\). At \(t=1\) this is implied by the identification of [<a href="#refs">CGP</a>], and equals it for odd
-fluxes.</li>
+<li>The result depends on \(H\), except for the full labels \(a\) with \((a,\kappa)=0\) for all \(\kappa\in\ker_\bZ M\) (the Spin\(^c\) structures with
+torsion \(c_1\); this is \(c=0\) when \(a_0\perp\ker M\)) and only when \(\tilde d\perp\ker M\): then \(m\) and \(\tilde d\) are orthogonal to \(\ker M\),
+and for such vectors the pairing \((x,P_Hy)\) does not depend on \(H\).</li>
+<li>The monopole sectors cannot be summed, because the level along \(\ker M\) is zero. The sector of flux \(\kappa\) multiplies the part of
+charge \(c\) by \(q^{c-(a_0,\kappa)}t^{(\kappa,\tilde d)}=q^{-(a,\kappa)}t^{(\kappa,\tilde d)}\), with \(a\) the full label. So the part of full label \(a\) is
+defined only modulo \(1-q^{-(a,\kappa)}t^{(\kappa,\tilde d)}\), one such relation for each \(\kappa\) in a basis of \(\ker_\bZ M\). At \(t=1\) and \(b_1=1\) the relation is \(1\sim q^{2|b''|}\), where \(b''\) is the free part of the
+label in the notation of [<a href="#refs">CGP</a>]. It is implied by their identification \(1\sim q^{\mathrm{lcm}(2,|b''|)}\) [<a href="#refs">CGP</a>,
+&sect;2.2]. For \(b''\neq0\) the two are equal exactly when \(b''\) is odd; for \(b''=0\) both relations are trivial. The condition is on the label,
+not on the flux. For larger \(b_1\) the same comparison holds with the gcd of the components of \(b''\), for \(b''\neq0\).</li>
 <li>Invariance under the moves.</li>
 </ul></div>
 
@@ -2168,22 +2173,28 @@ the leaf piece is computed by a determinant argument: the dual of its \(t^0\) pa
 <em>Vertex of weight \(-1\) and degree two.</em> It needs a modification of its own. Let \(u\), \(w\) be its neighbours, and \(A,\eta,B\) the generators of the merged
 edge \((u,w)\) at its two ends.
 <ul>
+<li>In this paragraph \(\eta\) and \(B\) denote the shifted series \(\eta(s)/s\) and \(B(s)/s\), which start at mode \(0\) like \(A\). The relations
+(7.2) do not change under this shift, and \(d\eta=C\,A\) of (7.3) becomes \(d\eta=(C(s)/s)\,A\).</li>
 <li>Replace the fields of \(v\) and of its two edges by four towers \(c\) (even), \(g\), \(h\) (odd) and \(\tau\) (even), with
 \(dc=A_u\eta_w-\eta_uA_w\), \(dg=\eta_u\eta_w\), \(dh=A_uB_w-B_uA_w\) and \(d\tau=\eta_uB_w-B_u\eta_w\): the four relations (7.2) of the merged
-edge. Impose all modes of the following relations. At each end, with \((p,L,r)=(A,\eta,B)\) of that end, the four syzygies
+edge. In the shifted series the new towers start at mode \(0\); in the modes of (7.1) each starts at the sum of the lowest modes of its
+two constituents (\(1,2,1,2\) for \(c,g,h,\tau\)). Impose all modes of the following relations. At each end, with \((p,L,r)=(A,\eta,B)\) of that end, the four syzygies
 \(Lc+pg\), \(L\tau-rg\), \(rc+Lh+p\tau\), \(Lg\). The products \(XY\) and the Wronskians \(X\partial Y-\partial X\,Y\) of any two new towers that do not
 vanish identically. The images under \(d\) of the Wronskians of \((c,h)\), \((\tau,h)\), \((\tau,c)\) and \((h,h)\); the images of all the Wronskians
 then lie in the ideal. The Wronskians are needed: with one of them dropped the character changes, and for some of them also the
 homology.</li>
-<li>With \(K=C(s)/s\), the extension \(d\eta=KA\), \(dg=-Kc\), \(d\tau=-Kh\) is compatible.</li>
+<li>With \(K=C(s)/s\), the extension \(d\eta=KA\) (at both ends), \(dg=-Kc\), \(d\tau=-Kh\) is compatible.</li>
 <li>Setting the new towers to zero and imposing (7.2) gives a chain map to the blown-down tree.</li>
 </ul>
 <span class="tag proved">proved</span>
 <ul>
-<li>This map is a quasi-isomorphism in all mode degrees, with or without \(C\), when one end of the merged edge carries at most one generator.
-The first positive homology vanishes for all charges: dually, an interpolation problem on the diagonals between the two ends, solvable
-because a complete bipartite graph has no triangle.</li>
-<li>The same holds at charges \((2,2)\), from exactness in resolution degree two.</li>
+<li>Without \(C\), the homology in resolution degree one vanishes for all charges and all modes: dually, this is an interpolation problem
+on the diagonals between the two ends, solvable because a complete bipartite graph has no triangle. This alone does not give the higher
+resolution degrees.</li>
+<li>When one end of the merged edge carries at most one generator, there is no resolution degree above one, so the map is a
+quasi-isomorphism in all mode degrees without \(C\). Filtering both sides by the number of \(C\)'s, which is finite in each degree, then
+gives the quasi-isomorphism with \(C\).</li>
+<li>The same holds, without and with \(C\), at charges \((2,2)\), from exactness in resolution degree two.</li>
 </ul>
 <span class="tag computed">computed</span> With these relations and without \(C\), no homology in positive resolution degree for charges up to \((4,4)\)
 and \(q\)-degree up to \(7\).
