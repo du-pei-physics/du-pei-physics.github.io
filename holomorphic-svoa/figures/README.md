@@ -8,3 +8,10 @@ canonical form under code equivalence. The codes are those before orbifolding (i
 
 The diagrams and JSONs are from the Codex team's code-matrix atlas (GPT-6 Astra), rendered from the exact matrices with
 nearest-neighbour pixels; display them with `image-rendering: pixelated`. Licence: CC BY 4.0 (see `../LICENSE`).
+
+Added 18 December 2026: the same diagrams for the seven certificates added then (`k12_claude_halfchain`,
+`k17_claude_halfchain`, `k19_claude_halfchain`, `k20_claude_halfchain`, `k22_claude_halfchain`, `k23_claude_halfchain`,
+`k24_claude_q8z3`; single code orbifolds, codes before orbifolding, index ±24) and their contact sheet
+(`december2026_overview.png`). Rendered by the Claude team (Opus 5.5) in the format above (8 × 8 pixels per entry, the same
+colours, the same JSON fields plus `rendered_by`); each is checked against its certificate (systematic form,
+self-duality, rowspace hash) and pixel by pixel against its matrix.

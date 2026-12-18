@@ -26,7 +26,7 @@ window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]
 <main id="main">
 <h1>Details: statements, arguments, status</h1>
 <p class="subtitle">Agent-facing companion to the <a href="index.html">summary</a> and to D.&nbsp;Pei,
-<em>Construction of holomorphic SCFTs with minimal index</em>, <a href="https://arxiv.org/abs/2610.33165">arXiv:2610.33165</a>. Numbered statements; every one carries a label. Version of 23 November 2026 (first version: 26 October 2026; <a href="#updates">update notes</a>).</p>
+<em>Construction of holomorphic SCFTs with minimal index</em>, <a href="https://arxiv.org/abs/2610.33165">arXiv:2610.33165</a>. Numbered statements; every one carries a label. Version of 18 December 2026 (first version: 26 October 2026; <a href="#updates">update notes</a>).</p>
 
 <div class="note">
 <p><strong>Labels.</strong>
@@ -60,7 +60,7 @@ published&rdquo; are in the project repository only.</p>
 <li><a href="#C">C. The Hadamard&ndash;Paley census and the 2-adic theorem</a></li>
 <li><a href="#D">D. The 9-state transfer matrix by hand; the selection rule</a></li>
 <li><a href="#E">E. Permutation orbifolds</a></li>
-<li><a href="#F">F. \(k=8,16\): the order-8 obstruction and the quaternion orbifold</a></li>
+<li><a href="#F">F. \(k=8,16,24\): the order-8 obstruction and the quaternion orbifolds</a></li>
 <li><a href="#G">G. Every \(k\): constructions, certificates, verification</a></li>
 <li><a href="#H">H. Field content of \(T\), \(T'\), \(T''\)</a></li>
 <li><a href="#I">I. The TMF side: power operations</a></li>
@@ -768,7 +768,7 @@ this folder. The paper (&sect;5,
 the minimal indices for \(k\le24\)&rdquo;; the scope behind that sentence is the one of the two searches described here.</p>
 
 <!-- ============================================================== F -->
-<h2 id="F">F. \(k=8,16\): the order-8 obstruction and the quaternion orbifold</h2>
+<h2 id="F">F. \(k=8,16,24\): the order-8 obstruction and the quaternion orbifolds</h2>
 
 <h3 id="F1">F.1 Why not \(\mathbb Z_8\)</h3>
 <p class="stmt" id="F1a"><span class="label">F.1.1 (Reduction).</span> <span class="tag proved">proved</span>
@@ -922,6 +922,50 @@ them [C&deg;] (Galois correspondence, lattice fusion, Lin). Review: three rounds
 categorical route is appropriate and McRae's Remark 4.16 is not an obstruction; it is &ldquo;not an independent
 verification of every cited theorem&rdquo;.</p>
 
+<h3 id="F4">F.4 \(k=24\): the \(Q_8\times\mathbb Z_3\) orbifold (added 18 December 2026)</h3>
+<p class="stmt" id="F4a"><span class="label">F.4.1 (The code).</span> <span class="tag computed">computed</span>
+Certificate <a href="certificates/k24_claude_q8z3.json">k24_claude_q8z3</a>: an anti-periodic chain of twelve
+\(Q_8\)-equivariant cells of width 12 (F.2.2) with a common invariant boundary space (\(r=4\)) and period four,
+\(S_1S_2S_3S_4\) repeated three times; length 288, index \(+24\) by the banded DP. \(Q_8=\langle i,j\rangle\) acts on all
+72 4-blocks as in F.2.2. Let \(z^4\) be the shift by one period, with sign \(-1\) across the seam; then \((z^4)^3=-1\), so
+\(h=-z^4\) has order 3; it permutes the 288 coordinates in 96 signed 3-cycles, each with sign product \(+1\).
+<code>code/verify.py</code> checks that \(i,j,h\) preserve \(C\), the quaternion relations, that \(h\) commutes with \(i\)
+and \(j\), that the group has order 24, that every commuting pair generates a cyclic subgroup, that every element outside
+\(\langle h\rangle\) has \(-1\) as a power, and that the full-support codewords fixed by \(h\) are balanced (1,200,112 of
+each sign, from the contracted fixed code of length 96). The code was found on 30 November 2026 by the meet-in-the-middle
+screen described on the summary page (worker <code>q8_k24_mitm_c</code>, after about one day of six workers). By 18 December
+2026 the screen had found 36 such codes (36 different choices of cells; equivalence not checked) in about 1,500
+worker-hours, each checked on its length-288 generator by the workspace verifier: self-dual, \(Q_8\) preserved with no
+fixed codewords, \(z^4\) preserved, \(\mathrm{Tr}\,JM=0\) and \(\mathrm{Tr}\,JM^3=\pm24\) by a generator DP independent of
+the screen's tables.</p>
+<p class="stmt" id="F4b"><span class="label">F.4.2 (Index).</span> <span class="tag proved">proved, given F.4.3</span>
+\(\mathrm{Index}\bigl(V_{\Lambda(C)}/\!\!/(Q_8\times\mathbb Z_3)\bigr)\) \(=\mathrm{Index}(C)/24=1\), the TMF minimum at \(k=24\).
+<em>Proof.</em> As for A.5 and A.6. Every abelian subgroup of \(G=Q_8\times\mathbb Z_3\) is \(A\times B\) with
+\(A\subset Q_8\) cyclic and \(B\subset\mathbb Z_3\), hence cyclic, the orders being coprime. So for a commuting pair
+\((a,b)\neq(1,1)\), \(Z(a,b)\) is a modular image of the twined index \(Z(1,c)\) for a generator \(c\) of
+\(\langle a,b\rangle\). If \(c\) has a nontrivial \(Q_8\) component, then \(-1\in\langle c\rangle\), no full-support word is
+fixed and \(Z(1,c)=0\) (A.6). Otherwise \(c\in\{h,h^2\}\), and \(Z(1,c)\) is the signed count of \(h\)-fixed
+full-support words (no sign ambiguity for odd order, as in GJF's proof), which vanishes by balance (A.5). Only
+\(Z(1,1)=\mathrm{Index}(C)\) remains. As for \(Q_8\): \(H^2(G,U(1))=0\) (no discrete torsion), and
+\(H^1(G,\mathbb Z_2)=H^1(Q_8,\mathbb Z_2)\), so the spin twists multiply only vanishing terms. &#8718;</p>
+<p class="stmt" id="F4c"><span class="label">F.4.3 (Non-anomaly).</span> <span class="tag proved">proved, modulo cited theorems</span>
+<em>Restriction to \(Q_8\).</em> It vanishes by F.3.8: the action is the one of F.2.2 on \(m=72\) blocks, and \(8\mid72\).
+<em>Restriction to \(\mathbb Z_3=\langle h\rangle\).</em> <span class="tag cited">cited</span> It vanishes by the \(m=3\) step of
+GJF's proof of their Thm 5.6. The lift of \(h\) (A.4) commutes with the lift of \(-1\), so it is standard, and the
+anomaly is given by the Frame shape (GJF's example on lattice automorphisms, after M&ouml;ller's thesis, ch.&nbsp;5). The Frame
+shape of \(h\) is \(3^{96}\) (every cycle has sign product \(+1\)), and \(\sum_kd_k\tfrac mk(k^2-1)=96\cdot8\equiv0\bmod24\);
+the Majorana layer vanishes because the order is odd. GJF state the theorem for the full cyclic group of order
+\(\gcd(24,k)\); its \(m=3\) step uses only these facts (an \(h\) of order 3 with cycle shape \(3^{n/3}\) and \(3\mid k\)), and
+they hold here. <em>The whole group.</em> The anomaly lies in the reduced group of \(BG=BQ_8\times B\mathbb Z_3\) for a generalized
+cohomology theory (GJF's extended supercohomology). For any such theory the reduced group of a product is the sum of
+those of the factors, given by the two restrictions, and that of the smash product \(BQ_8\wedge B\mathbb Z_3\); the
+smash product is simply connected with trivial reduced integral homology (the factors have 2- and 3-primary homology), hence
+contractible, and its term vanishes. So the anomaly of \(G\) is determined by its two restrictions, and the
+\(G\)-action is non-anomalous. The orbifold itself rests on
+the same orbifold input as F.2&ndash;F.3.</p>
+<p class="stmt" id="F4d"><span class="label">F.4.4 (Relation to \(T''\)).</span> <span class="tag open">open</span>
+Whether this index-1 theory is isomorphic to \(T''\) has not been studied.</p>
+
 <!-- ============================================================== G -->
 <h2 id="G">G. Every \(k\): constructions, certificates, verification</h2>
 <p class="stmt" id="G1"><span class="label">G.1 (Uniform verification).</span> <span class="tag computed">computed</span>
@@ -932,15 +976,17 @@ product of transfer matrices built from the blocks of \(A\); the cell partition 
 so a wrong hint fails rather than misleads; exact by Chinese remaindering, bound \(3^r2^{n/2}\)); the symmetry generators
 preserve \(C\) (the image of every row of \(R\) is orthogonal to all rows of \(R\), which suffices because \(C\) is self-dual); order, cycle type, \(g^{m/2}=-1\); the fixed subcode of
 \(h=g^{m/3}\), contracted to one coordinate per 3-cycle, with its signed count (brute force when its dimension is \(\le24\),
-banded DP otherwise); for \(Q_8\) the relations, group order, cyclicity of commuting pairs and \(-1\in\langle x\rangle\).
+banded DP otherwise); for \(Q_8\) the relations, group order, cyclicity of commuting pairs and \(-1\in\langle x\rangle\);
+for \(Q_8\times\mathbb Z_3\) (\(k=24\), F.4) the same for \(i,j\), the \(\mathbb Z_3\) checks for \(h\), \(h\) central, order 24,
+cyclicity of commuting pairs and \(-1\in\langle x\rangle\) for every \(x\notin\langle h\rangle\).
 Self-test: on random small chains with nonzero indices the DP agrees with brute force. The run ends with the index
 arithmetic of the rows without a code and the sector-by-sector \(D_4\) sum of E.3. Output:
 <a href="verify_output.txt">verify_output.txt</a>. The report keeps apart what the machine checks prove and what they do not:
-<code>finite_checks_pass</code> (all of the above, exact finite facts about the code and its symmetry; 17 of 17); the basis of
-the orbifold index, which is GJF Thm 5.6 (cited, its finite hypotheses checked) for the 11 cyclic rows,
+<code>finite_checks_pass</code> (all of the above, exact finite facts about the code and its symmetry; 24 of 24); the basis of
+the orbifold index, which is GJF Thm 5.6 (cited, its finite hypotheses checked) for the 14 cyclic rows,
 <code>orbifold_index_conditional_on_anomaly_lemma</code> for the 3 \(Q_8\) rows (the non-anomaly argument of &sect;F.3, which no
-finite check replaces), and no orbifold for the 3 rows with \(m=1\); and the rows without a code, which are cited
-constructions plus index arithmetic. The modular matrix products assert their int64 bound (inner dimension
+finite check replaces) and for the \(Q_8\times\mathbb Z_3\) row (&sect;F.3 and GJF together, &sect;F.4), and no orbifold for the
+6 rows with \(m=1\); and the routes through smaller theories, which are cited constructions plus index arithmetic. The modular matrix products assert their int64 bound (inner dimension
 \(\times(p-1)^2&lt;2^{63}\)) and reject inputs that would overflow.</p>
 <div class="scroll"><table class="data">
 <thead><tr><th>\(k\)</th><th>certificate</th><th>construction (cell structure as in the paper's Tables 1&ndash;2)</th><th class="num">index</th><th>symmetry (checked)</th><th>fixed words of \(h\) (even/odd)</th><th class="num">orbifold</th><th>found / cross-checked</th></tr></thead><tbody>
@@ -952,13 +998,20 @@ constructions plus index arithmetic. The modular matrix products assert their in
 <tr><td>10</td><td><a href="certificates/k10_claude.json">k10_claude</a></td><td>\((12,4)^5\): periodic chain, one HP cell \(\times5\), \(r=4\)</td><td class="num">&minus;24</td><td>\(g=-1\)</td><td>&ndash;</td><td class="num">&minus;12</td><td>Claude / Codex</td></tr>
 <tr><td>10</td><td><a href="certificates/k10_codex.json">k10_codex</a></td><td>\(5\times(12,3)\): periodic chain of 5 cells, \(r=3\)</td><td class="num">24</td><td>\(g=-1\)</td><td>&ndash;</td><td class="num">12</td><td>Codex / Claude</td></tr>
 <tr><td>11</td><td><a href="certificates/k11_codex.json">k11_codex</a></td><td>\(5\times(12,3)+(6,3)\), \(r=3\)</td><td class="num">24</td><td>none</td><td>&ndash;</td><td class="num">24</td><td>Codex / Claude</td></tr>
+<tr><td>12</td><td><a href="certificates/k12_claude_halfchain.json">k12_claude_halfchain</a></td><td>\([2\times(12,4)]^3\): anti-periodic chain of 6 \(Q_8\)-cells, period two, \(r=4\)</td><td class="num">24</td><td>\(\mathbb Z_{12}=\langle iz^2\rangle\), \(g^6=-1\), \(h=g^4\): \(3^{48}\)</td><td>1,632/1,632</td><td class="num">2</td><td>Claude / verify.py</td></tr>
 <tr><td>13</td><td><a href="certificates/k13_claude.json">k13_claude</a></td><td>\(6\times(12,3)+(6,3)\): periodic chain, \(r=3\)</td><td class="num">24</td><td>none</td><td>&ndash;</td><td class="num">24</td><td>Claude / Codex</td></tr>
 <tr><td>14</td><td><a href="certificates/k14_claude.json">k14_claude</a></td><td>\(7\times(12,3)\): periodic chain of 7 different 12-cells, \(r=3\)</td><td class="num">&minus;24</td><td>\(g=-1\)</td><td>&ndash;</td><td class="num">&minus;12</td><td>Claude / Codex</td></tr>
 <tr><td>15</td><td><a href="certificates/k15_claude.json">k15_claude</a></td><td>\([2\times(12,3)+(6,3)]^3\): anti-periodic, \(r=3\)</td><td class="num">&minus;24</td><td>\(\mathbb Z_3\): \(3^{60}\)</td><td>9,280/9,280</td><td class="num">&minus;8</td><td>Claude / Codex</td></tr>
 <tr><td>16</td><td><a href="certificates/k16_claude_antiperiodic.json">k16_claude_antiperiodic</a>, <a href="certificates/k16_claude_periodic.json">_periodic</a></td><td>\(8\times(12,4)\): chains of 8 \(Q_8\)-cells, \(r=4\)</td><td class="num">&minus;24</td><td>\(Q_8\), \(i\): \(2^{96}\)</td><td>none</td><td class="num">&minus;3</td><td>Claude / verify.py</td></tr>
+<tr><td>17</td><td><a href="certificates/k17_claude_halfchain.json">k17_claude_halfchain</a></td><td>\(8\times(12,3)+(6,3)\): periodic chain, \(r=3\)</td><td class="num">24</td><td>none (\(m=1\))</td><td>&ndash;</td><td class="num">24</td><td>Claude / verify.py</td></tr>
 <tr><td>18</td><td><a href="certificates/k18_codex.json">k18_codex</a></td><td>\([3\times(12,4)]^3\): periodic, \(r=4\)</td><td class="num">24</td><td>\(\mathbb Z_6\), \(g^3=-1\), \(h\): \(3^{72}\)</td><td>42,352/42,352</td><td class="num">4</td><td>Codex / Claude</td></tr>
+<tr><td>19</td><td><a href="certificates/k19_claude_halfchain.json">k19_claude_halfchain</a></td><td>\(9\times(12,3)+(6,3)\): anti-periodic chain, \(r=3\)</td><td class="num">24</td><td>none (\(m=1\))</td><td>&ndash;</td><td class="num">24</td><td>Claude / verify.py</td></tr>
+<tr><td>20</td><td><a href="certificates/k20_claude_halfchain.json">k20_claude_halfchain</a></td><td>\(10\times(12,4)\): anti-periodic chain of 10 \(Q_8\)-cells, \(r=4\)</td><td class="num">24</td><td>\(\mathbb Z_4=\langle i\rangle\), \(g^2=-1\), \(i\): \(2^{120}\)</td><td>none (\(-1\) a power)</td><td class="num">6</td><td>Claude / verify.py</td></tr>
 <tr><td>21</td><td><a href="certificates/k21_claude_antiperiodic.json">k21_claude_antiperiodic</a>, <a href="certificates/k21_claude_periodic.json">_periodic</a></td><td>\([3\times(12,4)+(6,4)]^3\), \(r=4\), disc. 2</td><td class="num">&minus;24</td><td>\(\mathbb Z_3\): \(3^{84}\)</td><td>239,744 and 240,080 (balanced)</td><td class="num">&minus;8</td><td>Claude / Codex</td></tr>
 <tr><td>21</td><td><a href="certificates/k21_codex.json">k21_codex</a></td><td>periodic, \([3\times(12,4)+(6,4)]^3\), \(r=4\), disc. 2</td><td class="num">24</td><td>\(\mathbb Z_3\): \(3^{84}\)</td><td>229,912/229,912</td><td class="num">8</td><td>Codex / Claude</td></tr>
+<tr><td>22</td><td><a href="certificates/k22_claude_halfchain.json">k22_claude_halfchain</a></td><td>\(11\times(12,3)\): anti-periodic chain of 11 cells, \(r=3\)</td><td class="num">24</td><td>\(g=-1\)</td><td>&ndash;</td><td class="num">12</td><td>Claude / verify.py</td></tr>
+<tr><td>23</td><td><a href="certificates/k23_claude_halfchain.json">k23_claude_halfchain</a></td><td>\(11\times(12,3)+(6,3)\): anti-periodic chain, \(r=3\)</td><td class="num">&minus;24</td><td>none (\(m=1\))</td><td>&ndash;</td><td class="num">&minus;24</td><td>Claude / verify.py</td></tr>
+<tr><td>24</td><td><a href="certificates/k24_claude_q8z3.json">k24_claude_q8z3</a></td><td>\([4\times(12,4)]^3\): anti-periodic chain of 12 \(Q_8\)-cells, period four, \(r=4\) (F.4)</td><td class="num">24</td><td>\(Q_8\times\mathbb Z_3\), \(i\): \(2^{144}\), \(h=-z^4\): \(3^{96}\)</td><td>1,200,112/1,200,112</td><td class="num">1</td><td>Claude / verify.py</td></tr>
 </tbody></table></div>
 <div class="matgrid" id="fig-certificates">
 <figure><a href="certificates/k06_claude_canonical.json"><img src="figures/k06_claude_canonical.png" alt="matrix A of k06_claude_canonical" loading="lazy"></a><figcaption>\(k=6\): k06_claude_canonical (<a href="figures/k06_claude_canonical.json">JSON</a>)</figcaption></figure>
@@ -967,16 +1020,24 @@ constructions plus index arithmetic. The modular matrix products assert their in
 <figure><a href="certificates/k09_claude.json"><img src="figures/k09_claude.png" alt="matrix A of k09_claude" loading="lazy"></a><figcaption>\(k=9\): k09_claude (<a href="figures/k09_claude.json">JSON</a>)</figcaption></figure>
 <figure><a href="certificates/k10_claude.json"><img src="figures/k10_claude.png" alt="matrix A of k10_claude" loading="lazy"></a><figcaption>\(k=10\): k10_claude (<a href="figures/k10_claude.json">JSON</a>)</figcaption></figure>
 <figure><a href="certificates/k11_codex.json"><img src="figures/k11_codex.png" alt="matrix A of k11_codex" loading="lazy"></a><figcaption>\(k=11\): k11_codex (<a href="figures/k11_codex.json">JSON</a>)</figcaption></figure>
+<figure><a href="certificates/k12_claude_halfchain.json"><img src="figures/k12_claude_halfchain.png" alt="matrix A of k12_claude_halfchain" loading="lazy"></a><figcaption>\(k=12\): k12_claude_halfchain (<a href="figures/k12_claude_halfchain.json">JSON</a>)</figcaption></figure>
 <figure><a href="certificates/k13_claude.json"><img src="figures/k13_claude.png" alt="matrix A of k13_claude" loading="lazy"></a><figcaption>\(k=13\): k13_claude (<a href="figures/k13_claude.json">JSON</a>)</figcaption></figure>
 <figure><a href="certificates/k14_claude.json"><img src="figures/k14_claude.png" alt="matrix A of k14_claude" loading="lazy"></a><figcaption>\(k=14\): k14_claude (<a href="figures/k14_claude.json">JSON</a>)</figcaption></figure>
 <figure><a href="certificates/k15_claude.json"><img src="figures/k15_claude.png" alt="matrix A of k15_claude" loading="lazy"></a><figcaption>\(k=15\): k15_claude (<a href="figures/k15_claude.json">JSON</a>)</figcaption></figure>
 <figure><a href="certificates/k16_claude_antiperiodic.json"><img src="figures/k16_claude_antiperiodic.png" alt="matrix A of k16_claude_antiperiodic" loading="lazy"></a><figcaption>\(k=16\): k16_claude_antiperiodic (<a href="figures/k16_claude_antiperiodic.json">JSON</a>)</figcaption></figure>
+<figure><a href="certificates/k17_claude_halfchain.json"><img src="figures/k17_claude_halfchain.png" alt="matrix A of k17_claude_halfchain" loading="lazy"></a><figcaption>\(k=17\): k17_claude_halfchain (<a href="figures/k17_claude_halfchain.json">JSON</a>)</figcaption></figure>
 <figure><a href="certificates/k18_codex.json"><img src="figures/k18_codex.png" alt="matrix A of k18_codex" loading="lazy"></a><figcaption>\(k=18\): k18_codex (<a href="figures/k18_codex.json">JSON</a>)</figcaption></figure>
+<figure><a href="certificates/k19_claude_halfchain.json"><img src="figures/k19_claude_halfchain.png" alt="matrix A of k19_claude_halfchain" loading="lazy"></a><figcaption>\(k=19\): k19_claude_halfchain (<a href="figures/k19_claude_halfchain.json">JSON</a>)</figcaption></figure>
+<figure><a href="certificates/k20_claude_halfchain.json"><img src="figures/k20_claude_halfchain.png" alt="matrix A of k20_claude_halfchain" loading="lazy"></a><figcaption>\(k=20\): k20_claude_halfchain (<a href="figures/k20_claude_halfchain.json">JSON</a>)</figcaption></figure>
 <figure><a href="certificates/k21_claude_antiperiodic.json"><img src="figures/k21_claude_antiperiodic.png" alt="matrix A of k21_claude_antiperiodic" loading="lazy"></a><figcaption>\(k=21\): k21_claude_antiperiodic (<a href="figures/k21_claude_antiperiodic.json">JSON</a>)</figcaption></figure>
+<figure><a href="certificates/k22_claude_halfchain.json"><img src="figures/k22_claude_halfchain.png" alt="matrix A of k22_claude_halfchain" loading="lazy"></a><figcaption>\(k=22\): k22_claude_halfchain (<a href="figures/k22_claude_halfchain.json">JSON</a>)</figcaption></figure>
+<figure><a href="certificates/k23_claude_halfchain.json"><img src="figures/k23_claude_halfchain.png" alt="matrix A of k23_claude_halfchain" loading="lazy"></a><figcaption>\(k=23\): k23_claude_halfchain (<a href="figures/k23_claude_halfchain.json">JSON</a>)</figcaption></figure>
+<figure><a href="certificates/k24_claude_q8z3.json"><img src="figures/k24_claude_q8z3.png" alt="matrix A of k24_claude_q8z3" loading="lazy"></a><figcaption>\(k=24\): k24_claude_q8z3 (<a href="figures/k24_claude_q8z3.json">JSON</a>)</figcaption></figure>
 </div>
 <p class="small">The matrix \(A\) of the systematic generator \(R=(I\,|\,A)\) of one certificate per \(k\) (the one linked under each
 diagram, coordinate order as in the certificate; size \(6k\times6k\)); each square is one entry: grey 0, red \(+1\), blue \(-1\). Representatives, not canonical forms under code
-equivalence; each diagram is checked entry by entry against its certificate. Diagram from the exact matrix by the Codex team (GPT-6 Astra).</p>
+equivalence; each diagram is checked entry by entry against its certificate. Diagrams from the exact matrices by the Codex team (GPT-6 Astra);
+those for \(k=12,17,19,20,22,23,24\), added in December 2026, by the Claude team (Opus 5.5) in the same format.</p>
 <p class="stmt" id="G2"><span class="label">G.2 (Remarks per row).</span>
 Cell structures: \((a,b)\) is a cell of width \(a\) with \(b\) boundary spins, \(\times\) and \(+\) join independently chosen cells, an exponent repeats the period (the paper's notation). \(k=6\): the paper's seed; \(T\) and the chain to \(T''\) are in the paper. \(k=10,14\): \(m=2\) and
 \(g=-1\) is an automorphism of every linear code, so only the index matters. \(k=7,11,13\): \(m=1\), the lattice SCFT
@@ -985,7 +1046,12 @@ sampler having re-tested one candidate three times; that certificate is one code
 anti-periodic and periodic chains of one candidate; Codex's code is independent. \(k=18\): found after
 \(1.34\cdot10^7\) rank-4 candidates,
 about 5.5 CPU-hours. The fixed-word counts in the table were computed here by verify.py; where the original
-certificates give them (\(k=6,9,15\)) they agree. Rows without a code (\(k=12,17,19,20,22,23,24\) and \(k>24\)) follow from
+certificates give them (\(k=6,9,15\)) they agree. \(k=12,17,19,20,22,23\) (added 18 December 2026): found on 1 December
+2026 by a screen that tests all pairs of half-chains of a pool by one matrix product (the trace of a chain is bilinear in
+its two half-products); \(k=12\) is a period-two chain of \(Q_8\)-cells gauged by the cyclic
+\(\mathbb Z_{12}=\langle iz^2\rangle\) (GJF Thm 5.6 with \(m=12\); \(h=g^4=-z^2\)), \(k=20\) a chain of ten \(Q_8\)-cells
+gauged by \(\mathbb Z_4=\langle i\rangle\) only (the whole \(Q_8\) would need \(8\mid k\)), \(k=22\) uses \(g=-1\), and
+\(k=17,19,23\) need no orbifold. \(k=24\): F.4. The routes through smaller theories (\(k=12,17,19,20,22,23,24\) and \(k>24\)) follow from
 the index arithmetic printed at the end of verify_output.txt: \(\mathcal I\) is multiplicative, \(\mathrm{Sym}^2\) acts by
 \(\mathcal I\mapsto\mathcal I(\mathcal I\pm3)/2\), and \(T_3\) (\(c=36\), index 8) is GJF's.</p>
 <p class="stmt" id="G3"><span class="label">G.3 (Inequivalence).</span> <span class="tag computed">computed</span>
@@ -1360,7 +1426,7 @@ kind used is \(3k\cdot a\) with \(a\) of order 8. So it vanishes exactly when \(
   <li>\(Q_8\)-chains when \(\gcd(24,k)=8\) (index 3);</li>
   <li>a \(Q_8\times\mathbb Z_3\) chain from a length-72 seed when \(24\mid k\) (index 1).</li>
 </ul></td>
-<td>table of the summary; <a href="#G">G</a></td></tr>
+<td>table of the summary; <a href="#G">G</a>; <a href="#F4">F.4</a> (\(k=24\))</td></tr>
 <tr><td>Hypothesis ORB</td><td>The fermionic case of GJF's orbifold theorem (GJF Thm 4.2), which GJF only sketch, stated
 as an explicit hypothesis.</td><td>the same input enters <a href="#F2">F.2</a>&ndash;<a href="#F3">F.3</a> through GJF
 Thm 5.6</td></tr>
@@ -1373,12 +1439,12 @@ Thm 5.6</td></tr>
   <li>\(Q_8\) is non-anomalous for every \(k\) with \(8\mid k\).</li>
   <li>Every \(k\) is reached by a single code orbifold, including a direct index-1 orbifold at \(c=288\), from a
     length-288 code with a \(Q_8\times\mathbb Z_3\) symmetry, and an index-2 cyclic orbifold at \(c=144\). Our own
-    \(Q_8\times\mathbb Z_3\) search over a different family of cell chains (<code>q8_k24</code>) found no such code:
-    across its two streams, \(7.7\cdot10^{10}\) draws by 20 November 2026 produced no target hit, and the smallest
-    nonzero absolute index recorded in its balance-screened sample was 1,152.</li>
+    \(Q_8\times\mathbb Z_3\) search over a different family of cell chains (<code>q8_k24</code>) found no such code in its
+    first form (\(7.7\cdot10^{10}\) draws by 20 November 2026; smallest nonzero absolute index in its balance-screened
+    sample 1,152); a faster meet-in-the-middle version has found such codes since 30 November 2026 (<a href="#F4">F.4</a>).</li>
 </ol>
 <p class="stmt" id="R4"><span class="label">R.4 (Relevance to the gapping problem).</span>
-The \(c=288\) theory of R.3, item 5, is an index-1 orbifold of a length-288 code theory by a group of order 24. In such a
+The \(c=288\) theory of R.3, item 5, is an index-1 orbifold of a length-288 code theory by a group of order 24, as is the theory of F.4. In such a
 quotient the free-quotient principle of the gapping note
 (<a href="../gapping-doubles/index.html#periodicity">&sect;5</a>) would give the comparison relations without assumption
 (A4). The proposed relation would apply when all nontrivial twisted-twined Ramond traces of the quotient vanish; the
@@ -1387,6 +1453,13 @@ relation itself is <span class="tag open">open</span>.</p>
 <!-- ============================================================== K -->
 <h2 id="updates">Update notes</h2>
 <p>Changes since the first version of 26 October 2026, newest first.</p>
+<div class="note" id="update-2026-12-18"><p><strong>Update of 18 December 2026.</strong> New section <a href="#F4">F.4</a>: an
+index-1 \(Q_8\times\mathbb Z_3\) orbifold at \(c=288\) of the lattice SCFT of one length-288 code (certificate
+k24_claude_q8z3; 36 such codes found from 30 November 2026), with the index argument and the non-anomaly (the
+\(Q_8\) part by F.3, the \(\mathbb Z_3\) part by GJF's proof). <a href="#G">G</a>: certificates for
+\(k=12,17,19,20,22,23\) (found 1 December 2026) and \(k=24\) in the table of G.1, with remarks in G.2; <code>verify.py</code>
+checks \(Q_8\times\mathbb Z_3\) too (24 certificates, all pass); their matrix diagrams are added below the table. <a href="#R">R</a>: R.2, R.3 item 5 and R.4 now refer to
+F.4. Section F is retitled. No other statement on this page has changed.</p></div>
 <div class="note" id="update-2026-11-23"><p><strong>Update of 23 November 2026.</strong> <a href="#E4">E.4</a>: the closure \(k\le24\) of the extended permutation-orbifold search is complete (17 November 2026) and found no new minimal-index route; its records, the 111 groups whose GAP runs timed out, the 53 records skipped by memory limits with an exact check that none of them could have added a state, and a proved divisibility bound used to skip colourings are stated there. <a href="#R3">R.3</a>: the current size of our <code>q8_k24</code> search (\(7.7\cdot10^{10}\) draws, no target hit; the smallest nonzero absolute index recorded in its balance-screened sample is still 1,152). No other statement on this page has changed.</p></div>
 
 <div class="note" id="update-2026-10-28"><p><strong>Update of 28 October 2026.</strong> Added section

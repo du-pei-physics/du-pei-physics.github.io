@@ -1,0 +1,2 @@
+{"k": 19, "length": 228, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "nega", "claimed_index": 24, "rank": 114, "self_dual": true, "index_banded_DP": 24, "ok": true}
+{"k": 19, "length": 228, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "cyc", "claimed_index": 24, "rank": 114, "self_dual": true, "index_banded_DP": 24, "ok": true}

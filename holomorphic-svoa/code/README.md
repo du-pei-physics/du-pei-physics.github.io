@@ -16,7 +16,7 @@ python3 verify.py --json report.json ../certificates/k21_codex.json   # one file
 ```
 
 With Mathematica: `theorem1_verify.nb` (Evaluation > Evaluate Notebook) or the same code as a script,
-`wolframscript -file theorem1_verify.wl`. The notebook holds its own copy of the 17 certificates and reads no files; it
+`wolframscript -file theorem1_verify.wl`. The notebook holds its own copy of the 17 certificates (not the seven added on 18 December 2026) and reads no files; it
 checks self-duality, the rowspace hash, the transfer matrices and the index, the symmetry hypotheses and the orbifold
 index k by k, then the index arithmetic for the remaining k. Its optional last section downloads the published
 certificates and checks that they match its copy (needs internet; it runs only after `checkPublished = True` is set
@@ -28,11 +28,12 @@ checks self-duality, computes the index and the number of full-support codewords
 banded transfer DP over the generator alone (the cell widths stored in the certificate are only a hint; the zero
 pattern they imply is checked), checks the stated symmetry (preservation, order, cycle type, `g^(m/2) = -1`,
 3-cycles of `h = g^(m/3)` and the balance of its fixed full-support words via the contracted fixed subcode; for Q8 the
-quaternion relations, group order, cyclic commuting pairs) and prints the orbifold index next to the TMF minimum
+quaternion relations, group order, cyclic commuting pairs; for Q8 x Z3 at k = 24, added 18 December 2026, the Q8 checks,
+the Z3 checks for h, h central, group order 24, cyclic commuting pairs and -1 a power of every element outside <h>) and prints the orbifold index next to the TMF minimum
 24/gcd(24,k). The report separates `finite_checks_pass` (exact facts about the code and its symmetry) from
 `orbifold_index_status`: GJF Thm 5.6 (cited, its finite hypotheses checked) for cyclic groups,
 `orbifold_index_conditional_on_anomaly_lemma` for Q8 (the non-anomaly argument of details.html §F.3, which no finite check
-replaces), or no orbifold (m = 1). The modular int64 matrix products assert inner dimension × (p−1)² < 2⁶³ and reject
+replaces) and for Q8 x Z3 (§F.3 and GJF together, details.html §F.4), or no orbifold (m = 1). The modular int64 matrix products assert inner dimension × (p−1)² < 2⁶³ and reject
 inputs that would overflow. It ends with the index arithmetic of the rows without a code and an independent sum over the 40
 commuting pairs of D4 for the twisted D4 orbifold of four copies of the k = 6 theory (the paper's figure). Our output
 is `../verify_output.txt`. Notation follows the paper: chains of cells (periodic / anti-periodic), boundary spins, transfer

@@ -22,11 +22,14 @@ signed-permutation action):
      the codewords of full support fixed by h are balanced (signed count 0), computed by contracting
      the fixed subcode to one coordinate per 3-cycle; for Q8: the quaternion relations, |group| = 8,
      every commuting pair generates a cyclic subgroup and every element != 1 has -1 as a power;
+     for Q8 x Z3 (k = 24; added 18 Dec 2026): the Q8 checks for i, j, the Z_3 checks above for h (order 3,
+     n/3 three-cycles, balanced fixed words), h commutes with i and j, |group| = 24, every commuting pair
+     generates a cyclic subgroup, and every element outside <h> has -1 as a power;
   4. orbifold index = Index(C) / |G| and comparison with the TMF minimum 24/gcd(24,k).
 The report keeps three things apart: `finite_checks_pass` (items 0-3: exact finite facts about the code and the
 symmetry), `orbifold_index_status` (what the orbifold index rests on beyond them: GJF Thm 5.6 for cyclic groups, cited,
-with its finite hypotheses checked; for Q8 "orbifold_index_conditional_on_anomaly_lemma", the non-anomaly argument of the
-note, which no finite check can replace), and the derived rows (cited constructions + index arithmetic).
+with its finite hypotheses checked; for Q8 and Q8 x Z3 "orbifold_index_conditional_on_anomaly_lemma", the non-anomaly
+argument of the note, which no finite check can replace), and the derived rows (cited constructions + index arithmetic).
 Finally the rows without a new code are recomputed by index arithmetic, and the twisted D4 orbifold of four copies of
 the k = 6 theory is evaluated independently as a sum over the 40 commuting pairs of D4 (sector by sector).
 
@@ -427,6 +430,44 @@ def check_cyclic(G, gen, m, period_widths):
     out["ok"] = bool(ok)
     return out
 
+def check_q8xz3(G, gens, period_widths):
+    """Q8 x Z3 (k = 24): i, j as for Q8, h of order 3 as for Z3 (GJF 5.6 (ii)), h central; the hypotheses of the
+    index mechanism of details F.4 (commuting pairs cyclic; every element outside <h> has -1 as a power)."""
+    n = G.shape[1]
+    i, j, h = gens["i"], gens["j"], gens["h"]
+    q = check_q8(G, {"i": i, "j": j})
+    z = check_cyclic(G, h, 3, period_widths)
+    out = {"Q8 part": q, "Z3 part": z,
+           "h commutes with i, j": all(sp_eq(sp_compose(h, x), sp_compose(x, h)) for x in (i, j))}
+    grp = group_closure([i, j, h], n)
+    out["order"] = len(grp)
+    ident, m1 = sp_identity(n), sp_minus(n)
+    hs = [sp_key(ident), sp_key(h), sp_key(sp_compose(h, h))]
+    cyclic_pairs = True
+    for a in grp:
+        for b in grp:
+            if sp_eq(sp_compose(a, b), sp_compose(b, a)):
+                sub = group_closure([a, b], n)
+                if not any(sp_order(x) == len(sub) for x in sub):
+                    cyclic_pairs = False
+    out["commuting pairs cyclic"] = cyclic_pairs
+    out["-1 is a power of every element outside <h>"] = all(
+        sp_key(x) in hs or any(sp_eq(sp_power(x, e), m1) for e in range(1, 13)) for x in grp)
+    out["i cycle type"] = q["i cycle type"]
+    out["h cycle type"] = z["cycle type"]
+    out["fixed words of h"] = z.get("fixed words of h", {})
+    out["ok"] = bool(q["ok"] and z["ok"] and out["h commutes with i, j"] and out["order"] == 24 and cyclic_pairs
+                     and out["-1 is a power of every element outside <h>"])
+    return out
+
+
+def basis_of(status):
+    if "Q8 x Z3" in status:
+        return "Q8 lemma + GJF 5.6"
+    if status.startswith("orbifold_index_conditional"):
+        return "Q8 lemma"
+    return "m = 1" if status.startswith("no orbifold") else "GJF 5.6"
+
 # ----------------------------------------------------------------------------------- driver
 
 def verify_certificate(path):
@@ -458,6 +499,11 @@ def verify_certificate(path):
         s = check_q8(G, gens)
         order = 8
         rep["symmetry"] = "Q8, i: " + s["i cycle type"]
+    elif sym["group"] == "Q8xZ3":
+        s = check_q8xz3(G, gens, period_widths)
+        order = 24
+        fw = s["fixed words of h"]
+        rep["symmetry"] = f"Q8 x Z3, i: {s['i cycle type']}, h: {s['h cycle type']}; h fixed words {fw.get('even')}/{fw.get('odd')}"
     elif m == 1:
         s = {"ok": True}
         order = 1
@@ -483,6 +529,9 @@ def verify_certificate(path):
         rep["orbifold_index_status"] = "no orbifold (m = 1): the index of the lattice SCFT itself"
     elif sym["group"] == "Q8":
         rep["orbifold_index_status"] = "orbifold_index_conditional_on_anomaly_lemma (Q8 non-anomalous: details F.3)"
+    elif sym["group"] == "Q8xZ3":
+        rep["orbifold_index_status"] = ("orbifold_index_conditional_on_anomaly_lemma (Q8 x Z3: Q8 part details F.3, Z3 part GJF "
+                                        "Thm 5.6 with its finite hypotheses checked here, coprime orders; index mechanism details F.4)")
     else:
         rep["orbifold_index_status"] = "GJF Thm 5.6 (cited), its finite hypotheses checked here"
     rep["ok"] = bool(rep["finite_checks_pass"] and rep["orbifold_index = claimed"]
@@ -662,7 +711,8 @@ def main():
     print("numpy", np.__version__, "| python", sys.version.split()[0])
     print("finite checks = code and symmetry facts verified exactly here (self-duality, rowspace hash, index, symmetry,")
     print("balance, quaternion relations).  basis = what the orbifold index rests on beyond them: 'GJF 5.6' (cited theorem,")
-    print("hypotheses checked), 'Q8 lemma' (conditional on the anomaly lemma of details F.3), 'm = 1' (no orbifold).")
+    print("hypotheses checked), 'Q8 lemma' (conditional on the anomaly lemma of details F.3), 'Q8 lemma + GJF 5.6' (Q8 x Z3:")
+    print("both, details F.4), 'm = 1' (no orbifold).")
     hdr = ("  k |    c | team   | length | self-dual | code index | R ground states (even/odd) | symmetry | orbifold index | basis"
            " | TMF min | finite checks | method | CPU s")
     print(hdr); print("-" * len(hdr))
@@ -670,15 +720,15 @@ def main():
     for f in files:
         r = verify_certificate(f)
         results.append(r)
-        st = r.get("orbifold_index_status", "")
-        basis = "Q8 lemma" if st.startswith("orbifold_index_conditional") else ("m = 1" if st.startswith("no orbifold") else "GJF 5.6")
+        basis = basis_of(r.get("orbifold_index_status", ""))
         print(f"{r['k']:>3} | {12 * r['k']:>4} | {r['found_by']:<6} | {r['length']:>6} | {str(r['self_dual']):<9} | {r.get('index')!s:>10} | "
               f"{r.get('even_odd', ['?', '?'])[0]}/{r.get('even_odd', ['?', '?'])[1]} | {r.get('symmetry', '?')} | {r.get('orbifold_index')!s:>4} | "
               f"{basis} | {r.get('tmf_min')!s:>3} | {'pass' if r.get('finite_checks_pass') else 'FAIL'} | {r.get('index_method', '-')} | "
               f"{r.get('cpu_seconds')}   [{r['file']}]")
     print()
-    print("Rows without a new code: cited constructions + index arithmetic (no finite certificate; the theories exist by")
-    print("the cited constructions: symmetric squares, tensor products, GJF's k = 3 theory).")
+    print("Rows reached by cited constructions + index arithmetic (no finite certificate for these routes; the theories exist")
+    print("by the cited constructions: symmetric squares, tensor products, GJF's k = 3 theory). Since 18 Dec 2026 every one")
+    print("of these k also has a direct certificate in the table above.")
     print("  k |    c | type             | index | TMF min | arithmetic | how")
     for line in derived_rows(results):
         print(line)
@@ -687,11 +737,11 @@ def main():
     distinct = len({r.get("rowspace_sha256") for r in results})
     nfin = sum(bool(r.get("finite_checks_pass")) for r in results)
     from collections import Counter
-    basis = Counter(("Q8 lemma" if r.get("orbifold_index_status", "").startswith("orbifold_index_conditional") else
-                     "m = 1" if r.get("orbifold_index_status", "").startswith("no orbifold") else "GJF 5.6") for r in results)
+    basis = Counter(basis_of(r.get("orbifold_index_status", "")) for r in results)
     print(f"{len(results)} certificates ({distinct} distinct codes by rowspace): finite checks pass for {nfin}; "
           f"orbifold index = TMF minimum for {len(results) - nbad} "
-          f"(basis: {basis['GJF 5.6']} GJF Thm 5.6, {basis['Q8 lemma']} conditional on the Q8 anomaly lemma, {basis['m = 1']} m = 1); "
+          f"(basis: {basis['GJF 5.6']} GJF Thm 5.6, {basis['Q8 lemma']} conditional on the Q8 anomaly lemma, "
+          f"{basis['Q8 lemma + GJF 5.6']} conditional on the Q8 anomaly lemma and GJF Thm 5.6 (Q8 x Z3), {basis['m = 1']} m = 1); "
           f"{nbad} failed")
     if args.json:
         json.dump(results, open(args.json, "w"), indent=1, default=lambda o: o.item() if hasattr(o, "item") else str(o))

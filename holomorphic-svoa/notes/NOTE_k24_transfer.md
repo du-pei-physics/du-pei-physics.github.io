@@ -4,7 +4,7 @@
 > are unchanged. File names such as `core.py` and paths such as `results/…` refer to the project workspace (folder
 > `k24_transfer`); apart from the few archived with the benchmark sources in `../code/bench_v3/claude/k24_transfer/`,
 > they are not included. Four blockquotes marked "Annotation" were added (here, after Theorem 1 and twice in the
-> proof of Theorem 2). They make three points precise, following Codex's reviews of 19 October: (i) *normalisation:* $F_U$ as defined
+> proof of Theorem 2), and a fifth on 18 December 2026 (after the summary table). They make three points precise, following Codex's reviews of 19 October: (i) *normalisation:* $F_U$ as defined
 > satisfies $F_U^2=3^rJ$, $F_U^4=3^{2r}\cdot1$, so the matrices $F_U$ and $DF_UD^{-1}$ generate an infinite group; the
 > $Q_8$ of the proofs is the group of symplectic maps of $W=U\oplus U$ that conjugation by them induces on the Weyl
 > operators, which scalars do not affect. (ii) *Scope of Theorem 2:* it concerns the anti-periodic closure
@@ -61,6 +61,11 @@ included). Everything here is self-contained: numpy, plus `f3lib.py` (included a
 | 288 | period-2 ring of 12 cells | $z^2$, 12, 2 | $\operatorname{Tr}JM^2=0,\ \lvert\operatorname{Tr}JM^6\rvert=24$ | not index 1; none found anyway |
 | 288 | period-4 ring of 12 cells | $z^4$, 6, 4 | $\operatorname{Tr}JM=0,\ \lvert\operatorname{Tr}JM^3\rvert=24$ | not index 1; none found anyway |
 | 288 | cyclic ring, $g=-z^4$ | 6, 4 | $C_4=0,\ \lvert C_{12}\rvert=24$ | not index 1 (Part II, corrected) |
+
+> **Annotation (online note, 18 December 2026).** "None found" in the period-4 row refers to the searches of this
+> note. Period-4 rings of twelve $Q_8$-equivariant cells with $\operatorname{Tr}JM=0$ and $\lvert\operatorname{Tr}JM^3\rvert=24$
+> were found from 30 November 2026 by a faster screen; with the whole $Q_8\times\mathbb Z_3$ (not $z^4$ alone) they give
+> index 1 at $c=288$ (details.html, section F.4).
 
 ---
 

@@ -1,0 +1,11 @@
+{"k": 17, "length": 204, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "cyc", "claimed_index": 24, "rank": 102, "self_dual": true, "index_banded_DP": 24, "ok": true}
+{"k": 17, "length": 204, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "cyc", "claimed_index": 24, "rank": 102, "self_dual": true, "index_banded_DP": 24, "ok": true}
+{"k": 17, "length": 204, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "nega", "claimed_index": 24, "rank": 102, "self_dual": true, "index_banded_DP": 24, "ok": true}
+{"k": 17, "length": 204, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "cyc", "claimed_index": -24, "rank": 102, "self_dual": true, "index_banded_DP": -24, "ok": true}
+{"k": 17, "length": 204, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "nega", "claimed_index": -24, "rank": 102, "self_dual": true, "index_banded_DP": -24, "ok": true}
+{"k": 17, "length": 204, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "cyc", "claimed_index": -24, "rank": 102, "self_dual": true, "index_banded_DP": -24, "ok": true}
+{"k": 17, "length": 204, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "nega", "claimed_index": -24, "rank": 102, "self_dual": true, "index_banded_DP": -24, "ok": true}
+{"k": 17, "length": 204, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "cyc", "claimed_index": -24, "rank": 102, "self_dual": true, "index_banded_DP": -24, "ok": true}
+{"k": 17, "length": 204, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "nega", "claimed_index": -24, "rank": 102, "self_dual": true, "index_banded_DP": -24, "ok": true}
+{"k": 17, "length": 204, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "nega", "claimed_index": -24, "rank": 102, "self_dual": true, "index_banded_DP": -24, "ok": true}
+{"k": 17, "length": 204, "widths": [12, 12, 12, 12, 12, 12, 12, 12, 6], "kind": "cyc", "claimed_index": -24, "rank": 102, "self_dual": true, "index_banded_DP": -24, "ok": true}

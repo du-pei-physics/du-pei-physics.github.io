@@ -205,6 +205,10 @@ cells: $\operatorname{Tr}JM=0$, $|\operatorname{Tr}JM^3|=24$; unobstructed, firs
 worker `persistent/q8_k24`). A hit there would be a single-orbifold periodicity element, again modulo
 the anomaly of the order-24 group.
 
+> **Annotation (online note, 18 December 2026).** Such hits were found from 30 November 2026 by a faster screen of the
+> same family (36 by 18 December); the anomaly of the order-24 group vanishes, and the orbifold has index 1
+> (details.html, section F.4).
+
 ## 9. Anomaly update (17 October, late): the $Q_8$ action is non-anomalous (conditionally)
 
 Full trail in NOTES_q8_anomaly.md (this folder). Summary:

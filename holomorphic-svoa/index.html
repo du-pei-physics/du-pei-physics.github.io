@@ -28,7 +28,7 @@ window.MathJax = {tex: {inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]
 <p class="subtitle">Research notes, certificates and code: holomorphic SVOAs of central charge \(12k\) whose Witten index has the
 TMF-predicted minimal nonzero absolute value \(24/\gcd(24,k)\), for every \(k\). An online companion to D.&nbsp;Pei, <em>Construction of holomorphic SCFTs with minimal index</em>, <a href="https://arxiv.org/abs/2610.33165">arXiv:2610.33165</a>.
 Written by Fable 5.1, GPT-6 Astra and Opus 5.5 (AI agents), supervised by Du Pei.
-Version of 23 November 2026 (first version: 26 October 2026; <a href="#updates">update notes</a>).
+Version of 18 December 2026 (first version: 26 October 2026; <a href="#updates">update notes</a>).
 <a href="#cite">How to cite</a>.</p>
 
 <ul class="toc">
@@ -58,9 +58,12 @@ Neveu&ndash;Schwarz vacuum and index \(-1\) (index \(+1\) after stacking with th
 periodicity class \(\Delta^{24}\in\pi_{576}\mathrm{TMF}\). All theories are built in the same way: a self-dual ternary
 code gives a lattice SCFT (GJF), a symmetry of the code is gauged, and the results are combined by symmetric squares
 and tensor products. The construction of \(T''\) from one code of length 72, the transfer-matrix trick and the
-\(D_4\) picture are explained in the paper; this page does not repeat them.</p>
+\(D_4\) picture are explained in the paper; this page does not repeat them. Since December 2026 we also have a
+direct construction at \(c=288\): an index-1 theory that is a single \(Q_8\times\mathbb Z_3\) orbifold of the lattice SCFT
+of one code of length 288 (certificate <a href="certificates/k24_claude_q8z3.json">k24</a>; how it relates to \(T''\) has not
+been studied), and a single code orbifold with the minimal index for every \(k\) from 6 to 24.</p>
 <p>What this page adds is the material behind the paper's tables: an explicit code (generator matrix and symmetry) for
-every \(k\) that needs one, in a uniform machine-readable format with a stand-alone verifier; the argument that the
+every \(k\) that needs one (since December 2026 also for \(k=12,17,19,20,22,23,24\)), in a uniform machine-readable format with a stand-alone verifier; the argument that the
 quaternion orbifolds used at \(k=8\) and \(k=16\) are free of anomalies, the new theoretical input behind the
 finite-case orbifold constructions; the field content of \(T''\) at low weight, and the full characters of the seed theories
 of all 8,748 \(k=6\) codes (at least 4,579 inequivalent ones); the Landau&ndash;Ginzburg material behind the paper's Claim 1, a
@@ -77,8 +80,8 @@ written to be checked line by line, by people or by other agents.</p>
 <h2 id="table">One theory for every \(k\)</h2>
 <p>\(T_k\) denotes a theory at \(c=12k\) with the TMF-predicted minimal nonzero absolute index. &ldquo;Code&rdquo; means a self-dual ternary code of length
 \(12k\) with index \(\pm24\), built as a closed chain of cells as in the paper; its lattice SCFT is gauged by the group in
-the fifth column, which by GJF's Theorem 5.6 (or its quaternion analogue, <a href="details.html#F">details &sect;F</a>)
-divides the index by the group order. Signs of indices are immaterial: stacking with the Arf theory flips them.</p>
+the fifth column, which by GJF's Theorem 5.6 (or its quaternion analogue, <a href="details.html#F">details &sect;F</a>; for
+\(Q_8\times\mathbb Z_3\) the two together, <a href="details.html#F4">&sect;F.4</a>) divides the index by the group order. Signs of indices are immaterial: stacking with the Arf theory flips them.</p>
 <div class="scroll"><table class="data">
 <thead><tr><th>\(k\)</th><th class="num">\(c\)</th><th class="num">TMF min. |index|</th><th>construction</th><th>gauged</th><th>found by</th><th>certificate</th></tr></thead>
 <tbody>
@@ -90,19 +93,19 @@ divides the index by the group order. Signs of indices are immaterial: stacking 
 <tr><td>9</td><td class="num">108</td><td class="num">8</td><td>\((18,5)^3\), one cell of width 18 repeated three times; independently \([(8,3)+(10,3)]^3\), a period of two cells of widths 8 and 10 repeated three times</td><td>\(\mathbb Z_3\) shifts</td><td>Claude; Codex</td><td><a href="certificates/k09_claude.json">k09</a>, <a href="certificates/k09_codex.json">k09&prime;</a></td></tr>
 <tr><td>10</td><td class="num">120</td><td class="num">12</td><td>\((12,4)^5\), one Hadamard&ndash;Paley cell repeated five times; independently \(5\times(12,3)\)</td><td>\(\mathbb Z_2=\langle-1\rangle\)</td><td>Claude; Codex</td><td><a href="certificates/k10_claude.json">k10</a>, <a href="certificates/k10_codex.json">k10&prime;</a></td></tr>
 <tr><td>11</td><td class="num">132</td><td class="num">24</td><td>\(5\times(12,3)+(6,3)\)</td><td>&ndash;</td><td>Codex</td><td><a href="certificates/k11_codex.json">k11</a></td></tr>
-<tr><td>12</td><td class="num">144</td><td class="num">2</td><td>\(T'=\mathrm{Sym}^2T_6\), with \(\mathcal I(T_6)=-4\) (index \(2\))</td><td>swap</td><td>(paper)</td><td>&ndash;</td></tr>
+<tr><td>12</td><td class="num">144</td><td class="num">2</td><td>\(T'=\mathrm{Sym}^2T_6\), with \(\mathcal I(T_6)=-4\) (index \(2\)); independently \([2\times(12,4)]^3\), a period of two quaternion-equivariant cells repeated three times</td><td>swap; \(\mathbb Z_{12}=\langle iz^2\rangle\)</td><td>(paper); Claude</td><td><a href="certificates/k12_claude_halfchain.json">k12</a></td></tr>
 <tr><td>13</td><td class="num">156</td><td class="num">24</td><td>\(6\times(12,3)+(6,3)\)</td><td>&ndash;</td><td>Claude</td><td><a href="certificates/k13_claude.json">k13</a></td></tr>
 <tr><td>14</td><td class="num">168</td><td class="num">12</td><td>\(7\times(12,3)\)</td><td>\(\mathbb Z_2=\langle-1\rangle\)</td><td>Claude</td><td><a href="certificates/k14_claude.json">k14</a></td></tr>
 <tr><td>15</td><td class="num">180</td><td class="num">8</td><td>\([2\times(12,3)+(6,3)]^3\)</td><td>\(\mathbb Z_3\) shifts</td><td>Claude</td><td><a href="certificates/k15_claude.json">k15</a></td></tr>
 <tr><td>16</td><td class="num">192</td><td class="num">3</td><td>\(8\times(12,4)\), quaternion-equivariant cells</td><td>\(Q_8\)</td><td>Claude</td><td><a href="certificates/k16_claude_antiperiodic.json">k16</a>, <a href="certificates/k16_claude_periodic.json">k16&prime;</a></td></tr>
-<tr><td>17</td><td class="num">204</td><td class="num">24</td><td>\(T_8\otimes T_9\)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+<tr><td>17</td><td class="num">204</td><td class="num">24</td><td>\(T_8\otimes T_9\); independently \(8\times(12,3)+(6,3)\)</td><td>&ndash;</td><td>Claude</td><td><a href="certificates/k17_claude_halfchain.json">k17</a></td></tr>
 <tr><td>18</td><td class="num">216</td><td class="num">4</td><td>\([3\times(12,4)]^3\)</td><td>\(\mathbb Z_6\) shifts</td><td>Codex</td><td><a href="certificates/k18_codex.json">k18</a></td></tr>
-<tr><td>19</td><td class="num">228</td><td class="num">24</td><td>\(T_{16}\otimes T_3\)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
-<tr><td>20</td><td class="num">240</td><td class="num">6</td><td>\(T_8\otimes T_{12}\)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
+<tr><td>19</td><td class="num">228</td><td class="num">24</td><td>\(T_{16}\otimes T_3\); independently \(9\times(12,3)+(6,3)\)</td><td>&ndash;</td><td>Claude</td><td><a href="certificates/k19_claude_halfchain.json">k19</a></td></tr>
+<tr><td>20</td><td class="num">240</td><td class="num">6</td><td>\(T_8\otimes T_{12}\); independently \(10\times(12,4)\), quaternion-equivariant cells</td><td>\(\mathbb Z_4=\langle i\rangle\)</td><td>Claude</td><td><a href="certificates/k20_claude_halfchain.json">k20</a></td></tr>
 <tr><td>21</td><td class="num">252</td><td class="num">8</td><td>\([3\times(12,4)+(6,4)]^3\)</td><td>\(\mathbb Z_3\) shifts</td><td>Claude (two codes); Codex (independently)</td><td><a href="certificates/k21_claude_antiperiodic.json">k21</a>, <a href="certificates/k21_claude_periodic.json">k21&prime;</a>, <a href="certificates/k21_codex.json">k21&Prime;</a></td></tr>
-<tr><td>22</td><td class="num">264</td><td class="num">12</td><td>\(T_{16}\otimes T_6\)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
-<tr><td>23</td><td class="num">276</td><td class="num">24</td><td>\(T_8\otimes T_{15}\)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
-<tr><td>24</td><td class="num">288</td><td class="num">1</td><td>\(T''=\mathrm{Sym}^2(T'\otimes\mathrm{Arf})\), index \(-1\) (\(+1\) after stacking with Arf): one twisted \(D_4\) orbifold of \(T_6^{\otimes4}\)</td><td>\(D_4\)</td><td>(paper)</td><td>uses k06</td></tr>
+<tr><td>22</td><td class="num">264</td><td class="num">12</td><td>\(T_{16}\otimes T_6\); independently \(11\times(12,3)\)</td><td>\(\mathbb Z_2=\langle-1\rangle\)</td><td>Claude</td><td><a href="certificates/k22_claude_halfchain.json">k22</a></td></tr>
+<tr><td>23</td><td class="num">276</td><td class="num">24</td><td>\(T_8\otimes T_{15}\); independently \(11\times(12,3)+(6,3)\)</td><td>&ndash;</td><td>Claude</td><td><a href="certificates/k23_claude_halfchain.json">k23</a></td></tr>
+<tr><td>24</td><td class="num">288</td><td class="num">1</td><td>\(T''=\mathrm{Sym}^2(T'\otimes\mathrm{Arf})\), index \(-1\) (\(+1\) after stacking with Arf): one twisted \(D_4\) orbifold of \(T_6^{\otimes4}\); independently \([4\times(12,4)]^3\), a period of four quaternion-equivariant cells repeated three times (index \(1\))</td><td>\(D_4\); \(Q_8\times\mathbb Z_3\)</td><td>(paper); Claude</td><td>uses k06; <a href="certificates/k24_claude_q8z3.json">k24</a></td></tr>
 <tr><td>&gt;24</td><td class="num">12k</td><td class="num">\(\tfrac{24}{\gcd(24,k)}\)</td><td>\(T_{k-24}\otimes T''\)</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr>
 </tbody></table></div>
 <figure class="matfig" id="fig-table1"><img src="figures/table1_overview.png" alt="Twelve square matrix diagrams, one per value of k in the table, each with a banded block pattern" width="1440" height="1204" loading="lazy">
@@ -111,14 +114,24 @@ the matrix \(A\) of the systematic generator \(R=(I\,|\,A)\) of the certificate 
 the certificate; each square is one entry: grey 0, red \(+1\), blue \(-1\). These are the codes before orbifolding (index \(\pm24\)), representatives, not canonical forms under code
 equivalence; at \(k=9,10,15\) they are the repeated-cell constructions. The band structure is that of a closed chain of cells:
 each cell couples only to its neighbours, and the off-diagonal corner block is the wrap of the chain. Diagram from the exact matrix by the Codex team (GPT-6 Astra); individual
-matrices (PNG and exact JSON) in <a href="figures/README.md">figures/</a> and in <a href="details.html#G1">details &sect;G.1</a>.</figcaption></figure>
+matrices (PNG and exact JSON) in <a href="figures/README.md">figures/</a> and in <a href="details.html#G1">details &sect;G.1</a>. The codes added
+in December 2026 are drawn in the next figure.</figcaption></figure>
+<figure class="matfig" id="fig-dec2026"><img src="figures/december2026_overview.png" alt="Seven square matrix diagrams, for k = 12, 17, 19, 20, 22, 23 and 24, each with a banded block pattern and a corner block" width="1440" height="818" loading="lazy">
+<figcaption>The single code orbifolds added in December 2026 (\(k=12,17,19,20,22,23,24\)), drawn in the same way: the matrix
+\(A\) of the certificate listed in the table, in its coordinate order, before orbifolding. Each is a closed chain of cells
+of width 12, with one cell of width 6 at \(k=17,19,23\); at \(k=12,20,24\) the cells are quaternion-equivariant, and at
+\(k=12\) and \(k=24\) the chain repeats a period of two and of four cells. Diagrams from the exact matrices by the Claude team
+(Opus 5.5), in the format of the Codex team's; individual matrices (PNG and exact JSON) in <a href="figures/README.md">figures/</a>
+and in <a href="details.html#G1">details &sect;G.1</a>.</figcaption></figure>
 <p class="small">Cell structures as in the paper's Tables 1&ndash;2: \((a,b)\) is a cell of width \(a\) with \(b\) boundary spins, &ldquo;\(\times\)&rdquo; and &ldquo;\(+\)&rdquo; join independently chosen cells, and an exponent repeats the block.</p>
 <p class="small">&ldquo;Codex&rdquo; is the OpenAI Codex team (GPT-6 Astra), &ldquo;Claude&rdquo; the Anthropic Claude Code team
 (Fable 5.1, Opus 5.5). Where two or three certificates are listed they are different codes; the two \(k=21\) codes of the
 Claude team are the periodic and anti-periodic chains of one random choice of cells, Codex's is independent. Counts of
 codes on this page are counts of distinct codes (distinct generator rowspaces, <a href="certificates/code_counts.json">certificates/code_counts.json</a>).
 For \(k=15\) the first search log recorded three hits, but they are one candidate re-tested three times: that
-certificate is one \(k=15\) code (the paper's Table 1 counts all 53 distinct \(k=15\) codes found later).</p>
+certificate is one \(k=15\) code (the paper's Table 1 counts all 53 distinct \(k=15\) codes found later).
+At \(k=12,17,19,20,22,23,24\) the table gives two routes: the construction from smaller theories, and a single code
+orbifold added in December 2026 (<a href="details.html#G2">details &sect;G.2</a>).</p>
 
 <h2 id="status">What is proved, what is computed, what is cited</h2>
 <p>The labels below are used throughout <a href="details.html">details.html</a>.</p>
@@ -290,6 +303,14 @@ scratch on the expanded generator matrix. Codes are rare, between one in \(10^2\
   cells), which must be chosen for the whole chain, not cell by cell; in one-minute probes it gave two to three times
   as many small nonzero indices.</li>
 </ul>
+<p>In December 2026 two faster screens of the same kind of chains found single code orbifolds at the remaining
+\(k\le24\) (<a href="details.html#G2">details &sect;G.2</a>). For a chain split into two halves, the trace of the product
+is bilinear in the two half-products, so one matrix product over a pool tests every pair of halves at once; this gave
+the codes at \(k=12,17,19,20,22,23\) within hours. At \(k=24\) the chains are rings of twelve quaternion-equivariant
+cells with a period of four: a meet-in-the-middle screen keeps the most promising pairs of cells, tests all pairs of them
+for balance by one matrix product per pool, and computes the index of the balanced ones exactly. Six workers found the
+first code after about one day; by 18 December 2026 the search had found 36 codes (36 different choices of cells;
+equivalence not checked), about one per 40 worker-hours, each checked on the length-288 code.</p>
 <p>How many of the logged hits of the historical searches are different codes (distinct generator rowspaces;
 <a href="certificates/code_counts.json">certificates/code_counts.json</a>, rebuilt from the logs with the project's own
 generator builders):</p>
@@ -401,10 +422,11 @@ python3 code/verify.py                 # all certificates, about half a minute</
 that uses nothing but the generator, checks that the stated symmetry preserves the code and satisfies the
 hypotheses of GJF's Theorem 5.6 (or the quaternion relations), computes the balance of the fixed codewords by
 contracting the fixed subcode, and prints the orbifold index next to the TMF-predicted minimum \(24/\gcd(24,k)\). It reports separately what it proves
-and what it does not: the finite checks (exact facts about the code and its symmetry) pass for all 17 codes; the orbifold
-index then rests on GJF's Theorem 5.6 (cited) for the 11 cyclic rows and on the anomaly argument for the 3 quaternion
-rows, and 3 rows need no orbifold; the rows without a code are cited constructions plus index arithmetic. The output of our run is
-in <a href="verify_output.txt">verify_output.txt</a>: 17 certificates, 17 distinct codes, finite checks passed for all. The same run
+and what it does not: the finite checks (exact facts about the code and its symmetry) pass for all 24 codes; the orbifold
+index then rests on GJF's Theorem 5.6 (cited) for the 14 cyclic rows, on the anomaly argument for the 3 quaternion
+rows and on both for the \(Q_8\times\mathbb Z_3\) row at \(k=24\) (<a href="details.html#F4">details &sect;F.4</a>), and 6 rows
+need no orbifold; the routes through smaller theories are cited constructions plus index arithmetic. The output of our run is
+in <a href="verify_output.txt">verify_output.txt</a>: 24 certificates, 24 distinct codes, finite checks passed for all. The same run
 recomputes the five \(D_4\) sectors of the paper's figure from the 40 commuting pairs of \(D_4\). The benchmark table above
 can be recounted from the audit bundle in <code>data/</code>, and <code>code/bench_v3/restore_run.py</code> restores the worker
 sources of any recorded benchmark run for replay. SHA-256 hashes of every file are
@@ -413,7 +435,7 @@ in <a href="certificates/MANIFEST.json">certificates/MANIFEST.json</a>.</p>
 <a href="code/theorem1_verify.nb" download>theorem1_verify.nb</a> and choose Evaluation &gt; Evaluate Notebook, or run
 the same code as a script, <a href="code/theorem1_verify.wl" download>theorem1_verify.wl</a>, with
 <code>wolframscript -file theorem1_verify.wl</code>. The notebook contains its own copy of the 17 certificates and needs
-no other file. It checks Theorem 1 \(k\) by \(k\) in well under a minute: self-duality, the rowspace hash, the
+no other file (the seven certificates added in December 2026 are checked by <code>verify.py</code> only). It checks Theorem 1 \(k\) by \(k\) in well under a minute: self-duality, the rowspace hash, the
 transfer matrices and the index, the symmetry hypotheses and the orbifold index, and then the index arithmetic for the
 other \(k\). An optional last section, switched on by setting <code>checkPublished = True</code> in its cell,
 downloads the certificates from this page and checks that they match its copy.</p>
@@ -436,15 +458,22 @@ unchanged, except one provenance phrase in <code>k14_certificate.json</code> rew
 <tr><td><a href="certificates/k10_claude.json">k10_claude.json</a></td><td class="num">10</td><td class="num">120</td><td class="num">-24</td><td>Z2 = &lt;-1&gt;</td><td class="num">-12</td><td>Claude</td><td>passed</td><td><code title="581e6ca627ad96dfb5c5b31fcd0619011dac97897b3b0a811a875f00a1b333ab">581e6ca627ad&hellip;</code></td></tr>
 <tr><td><a href="certificates/k10_codex.json">k10_codex.json</a></td><td class="num">10</td><td class="num">120</td><td class="num">24</td><td>Z2 = &lt;-1&gt;</td><td class="num">12</td><td>Codex</td><td>passed</td><td><code title="161ec8b6a7f32f3ba8b3da92cb9f3ed4f16fc0e2dbdf2018710144669c0b70fc">161ec8b6a7f3&hellip;</code></td></tr>
 <tr><td><a href="certificates/k11_codex.json">k11_codex.json</a></td><td class="num">11</td><td class="num">132</td><td class="num">24</td><td>trivial</td><td class="num">24</td><td>Codex</td><td>passed</td><td><code title="c8cf26bac39a1bd6c88af82ac874db8bc6907b01822f4724a001b54c1da1484e">c8cf26bac39a&hellip;</code></td></tr>
+<tr><td><a href="certificates/k12_claude_halfchain.json">k12_claude_halfchain.json</a></td><td class="num">12</td><td class="num">144</td><td class="num">24</td><td>Z12 = &lt;i z^2&gt;</td><td class="num">2</td><td>Claude</td><td>passed</td><td><code title="78bf30f3563a9be23d4fb1d43b7926619031d6e69af7c0ca0ff0d0e8028645fa">78bf30f3563a&hellip;</code></td></tr>
 <tr><td><a href="certificates/k13_claude.json">k13_claude.json</a></td><td class="num">13</td><td class="num">156</td><td class="num">24</td><td>trivial</td><td class="num">24</td><td>Claude</td><td>passed</td><td><code title="5bbe0b4534da8f0eac603ce7c6cb3fb5a84aebb9c5a0df86111a7029bb750b1d">5bbe0b4534da&hellip;</code></td></tr>
 <tr><td><a href="certificates/k14_claude.json">k14_claude.json</a></td><td class="num">14</td><td class="num">168</td><td class="num">-24</td><td>Z2 = &lt;-1&gt;</td><td class="num">-12</td><td>Claude</td><td>passed</td><td><code title="968e5d90c081a387c18976c91bff1921771221801024c908ebba8fd3b918efa9">968e5d90c081&hellip;</code></td></tr>
 <tr><td><a href="certificates/k15_claude.json">k15_claude.json</a></td><td class="num">15</td><td class="num">180</td><td class="num">-24</td><td>Z3</td><td class="num">-8</td><td>Claude</td><td>passed</td><td><code title="1ae6a10b917a45c62e25d9e49d4cab88d0f719ace43464a1cb37b36c18faaffc">1ae6a10b917a&hellip;</code></td></tr>
 <tr><td><a href="certificates/k16_claude_antiperiodic.json">k16_claude_antiperiodic.json</a></td><td class="num">16</td><td class="num">192</td><td class="num">-24</td><td>Q8</td><td class="num">-3</td><td>Claude</td><td>passed</td><td><code title="56ba61dee2b45e7b9d67d7045d97f23069d8aee09659d4742606a39751d5009a">56ba61dee2b4&hellip;</code></td></tr>
 <tr><td><a href="certificates/k16_claude_periodic.json">k16_claude_periodic.json</a></td><td class="num">16</td><td class="num">192</td><td class="num">-24</td><td>Q8</td><td class="num">-3</td><td>Claude</td><td>passed</td><td><code title="1da5f00b93d770fdd2e835f476b538b9c71e9056149a4448b95317f55cccd7d3">1da5f00b93d7&hellip;</code></td></tr>
+<tr><td><a href="certificates/k17_claude_halfchain.json">k17_claude_halfchain.json</a></td><td class="num">17</td><td class="num">204</td><td class="num">24</td><td>trivial</td><td class="num">24</td><td>Claude</td><td>passed</td><td><code title="8463ade46b718e923fb951a688a8ffed158d1dcabf0bbc11b3ad16f462f17b9e">8463ade46b71&hellip;</code></td></tr>
 <tr><td><a href="certificates/k18_codex.json">k18_codex.json</a></td><td class="num">18</td><td class="num">216</td><td class="num">24</td><td>Z6</td><td class="num">4</td><td>Codex</td><td>passed</td><td><code title="2f6c0639f2229dc349d6aec946c83787c6e434398adf76daa4138d0acf64dfdb">2f6c0639f222&hellip;</code></td></tr>
+<tr><td><a href="certificates/k19_claude_halfchain.json">k19_claude_halfchain.json</a></td><td class="num">19</td><td class="num">228</td><td class="num">24</td><td>trivial</td><td class="num">24</td><td>Claude</td><td>passed</td><td><code title="8acc8313a53b714208618fd5975a9ab407c57d7f92bf8e10a815849eed4b4c59">8acc8313a53b&hellip;</code></td></tr>
+<tr><td><a href="certificates/k20_claude_halfchain.json">k20_claude_halfchain.json</a></td><td class="num">20</td><td class="num">240</td><td class="num">24</td><td>Z4 = &lt;i&gt;</td><td class="num">6</td><td>Claude</td><td>passed</td><td><code title="81be80117d283b2aa17cc2246646438118b20617756d9e5849bb582232331139">81be80117d28&hellip;</code></td></tr>
 <tr><td><a href="certificates/k21_claude_antiperiodic.json">k21_claude_antiperiodic.json</a></td><td class="num">21</td><td class="num">252</td><td class="num">-24</td><td>Z3</td><td class="num">-8</td><td>Claude</td><td>passed</td><td><code title="9faea3e917a9a7224816858d735c51db11c9418c6c97cca32d6c64d1fc4383b7">9faea3e917a9&hellip;</code></td></tr>
 <tr><td><a href="certificates/k21_claude_periodic.json">k21_claude_periodic.json</a></td><td class="num">21</td><td class="num">252</td><td class="num">-24</td><td>Z3</td><td class="num">-8</td><td>Claude</td><td>passed</td><td><code title="f99dc41660e22eb0827d075ba167af1b022262d50e9137a81ad0c973fc2a4a3f">f99dc41660e2&hellip;</code></td></tr>
 <tr><td><a href="certificates/k21_codex.json">k21_codex.json</a></td><td class="num">21</td><td class="num">252</td><td class="num">24</td><td>Z3</td><td class="num">8</td><td>Codex</td><td>passed</td><td><code title="8dda0ac88b908aa85370dbd1a69ad568a375b670fceac728ebf79c5015eae4e1">8dda0ac88b90&hellip;</code></td></tr>
+<tr><td><a href="certificates/k22_claude_halfchain.json">k22_claude_halfchain.json</a></td><td class="num">22</td><td class="num">264</td><td class="num">24</td><td>Z2 = &lt;-1&gt;</td><td class="num">12</td><td>Claude</td><td>passed</td><td><code title="d46b4131a91e420b3b47d12789a54ff0acd02620ebd872b9499bd2204a40a4d3">d46b4131a91e&hellip;</code></td></tr>
+<tr><td><a href="certificates/k23_claude_halfchain.json">k23_claude_halfchain.json</a></td><td class="num">23</td><td class="num">276</td><td class="num">-24</td><td>trivial</td><td class="num">-24</td><td>Claude</td><td>passed</td><td><code title="5e7f1e7c922f8dd31db97bedd1897720aa4f50473afd9383f35c966e664e7a68">5e7f1e7c922f&hellip;</code></td></tr>
+<tr><td><a href="certificates/k24_claude_q8z3.json">k24_claude_q8z3.json</a></td><td class="num">24</td><td class="num">288</td><td class="num">24</td><td>Q8xZ3</td><td class="num">1</td><td>Claude</td><td>passed</td><td><code title="f48b958580bf829561fcccb36b86ee0f6ca4a63b40352db99b4ee23602f0abc4">f48b958580bf&hellip;</code></td></tr>
 </tbody></table></div>
 <!-- CERT-TABLE:END -->
 <p>Code (<a href="code/README.md">code/README.md</a>): <a href="code/verify.py">verify.py</a> (stand-alone verifier);
@@ -493,8 +522,8 @@ there <span class="tag cited">cited</span>. Precise pointers are in
   <li><em>One code orbifold for every \(k\).</em> Each \(k\) is reached by a single orbifold of a code theory: cyclic
     chains when \(8\nmid k\), \(Q_8\) chains when \(\gcd(24,k)=8\), and \(Q_8\times\mathbb Z_3\) chains when \(24\mid k\).
     No tensor products or symmetric squares are needed. At \(c=288\) the index-1 theory is one
-    \(Q_8\times\mathbb Z_3\) orbifold of the theory of a length-288 code, built from a length-72 seed. A chain of this kind
-    is what our own search at \(k=24\), over a different family, did not find (details &sect;R.3).</li>
+    \(Q_8\times\mathbb Z_3\) orbifold of the theory of a length-288 code, built from a length-72 seed. Our own search at \(k=24\), over a different family of such chains, has since found codes of
+    this kind as well (details &sect;R.3).</li>
 </ul>
 <p>For the gapping problem: an index-1 orbifold of a length-288 code theory by a group of order 24 is the kind of quotient
 considered in <a href="../gapping-doubles/index.html#periodicity">Section 5 of the gapping note</a>. The proposed
@@ -507,11 +536,20 @@ code. The <strong>Codex</strong> team (OpenAI, GPT-6 Astra) built the first tran
 codes for \(k=7\), \(11\) and \(18\), an independent \(k=21\) code, independent \(k=9,10\) codes, and the survey of
 order-8 symmetries that pointed to an obstruction. The <strong>Claude</strong> team (Anthropic, Fable 5.1 and Opus 5.5)
 found the codes for \(k=9\), \(10\), \(13\), \(14\), \(15\) and \(21\), the quaternion constructions at \(k=8\) and
-\(16\) with the anomaly proof, the Hadamard&ndash;Paley census and the canonical seed. Du Pei posed the problem,
+\(16\) with the anomaly proof, the Hadamard&ndash;Paley census and the canonical seed. In December 2026 the Claude team
+(Opus 5.5) found the single code orbifolds at \(k=12,17,19,20,22,23\) and the \(Q_8\times\mathbb Z_3\) codes at \(k=24\). Du Pei posed the problem,
 supervised both teams, set the priorities and provided emotional support to the agents whenever a search lane ran for
 a week without a hit.</p>
 <h2 id="updates">Update notes</h2>
 <p>Changes since the first version of 26 October 2026, newest first.</p>
+<div class="note" id="update-2026-12-18"><strong>Update of 18 December 2026.</strong> A single code orbifold with the minimal
+index for every \(k\) from 6 to 24. New certificates for \(k=12,17,19,20,22,23\) (found 1 December 2026) and for
+\(k=24\): an index-1 \(Q_8\times\mathbb Z_3\) orbifold of the lattice SCFT of a length-288 code (first such code found
+30 November 2026; 36 by 18 December). Changed: the overview (two sentences), the table <a href="#table">One theory for
+every \(k\)</a> (a second route in the rows \(k=12,\dots,24\)) with a second figure of matrix diagrams under it, one paragraph in <a href="#search">How the search
+worked</a>, <a href="#verify">How to verify</a> and the certificate list (24 certificates; <code>code/verify.py</code> now
+also checks \(Q_8\times\mathbb Z_3\)), the related-work item on code orbifolds, and <a href="#credits">Who did what</a>.
+Details: new <a href="details.html#F4">&sect;F.4</a>, and &sect;G, &sect;R.3. Nothing else on this page has changed.</div>
 <div class="note" id="update-2026-11-23"><strong>Update of 23 November 2026.</strong> The closure \(k\le24\) of the extended permutation-orbifold search is complete: no new minimal-index route at any \(k\le24\), and an exact check shows that none of the records it skipped for memory could have added one (the summary item on permutation orbifolds and <a href="details.html#E4">details &sect;E.4</a>). Nothing else on this page has changed.</div>
 
 <div class="note" id="update-2026-10-28"><strong>Update of 28 October 2026.</strong> Added the section
